@@ -1,18 +1,18 @@
 {
-  "name": "egm",
+  "name": "dspec",
   "owner": {
-    "name": "Google LLC"
+    "name": "DSpec"
   },
   "plugins": [
     {
-      "name": "egm",
+      "name": "dspec",
       "source": "./",
       "description": "Develop ideas with context and review documents with fresh eyes.",
       "author": {
         "name": "Google LLC"
       },
       "category": "development",
-      "homepage": "https://egm.dev"
+      "homepage": "https://github.com/FikriNasarudin/dspec"
     }
   ]
 }

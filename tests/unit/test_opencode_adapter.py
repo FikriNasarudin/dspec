@@ -18,7 +18,7 @@ ADAPTER = runpy.run_path(str(ROOT / "adapters/opencode/install.py"))
 
 
 def test_install_preserves_resources_and_native_contract(tmp_path: Path) -> None:
-    destination = tmp_path / "EGM candidate ü"
+    destination = tmp_path / "DSpec candidate ü"
     config_path = ADAPTER["install"](destination)
     config = json.loads(config_path.read_text())
     identity = json.loads((destination / "installation.json").read_text())
@@ -35,7 +35,7 @@ def test_install_preserves_resources_and_native_contract(tmp_path: Path) -> None
             if source.is_file():
                 assert (Path("bundle") / source.relative_to(ROOT)).as_posix() in identity["sha256"]
 
-    assert config["default_agent"] == "egm"
+    assert config["default_agent"] == "dspec"
     assert config["autoupdate"] is False
     assert "model" not in config
     assert len(config["command"]) == 8
@@ -45,7 +45,7 @@ def test_install_preserves_resources_and_native_contract(tmp_path: Path) -> None
         assert alias.resolve() == destination / "bundle/skills" / skill.parent.name
         assert (alias / "SKILL.md").read_bytes() == skill.read_bytes()
         command = config["command"][key]
-        assert command["agent"] == "egm"
+        assert command["agent"] == "dspec"
         assert str(alias.resolve() / "SKILL.md") in command["template"]
         assert "$ARGUMENTS" in command["template"]
 
@@ -70,12 +70,12 @@ def test_install_preserves_resources_and_native_contract(tmp_path: Path) -> None
         ]
         assert str(persona) in agent["prompt"]
         assert "Read-Only Protocol" not in agent["prompt"]
-    primary = config["agent"]["egm"]
+    primary = config["agent"]["dspec"]
     assert primary["permission"]["*"] == "ask"
     assert list(primary["permission"]["read"].items()) == [
         ("*", "allow"), ("*.env", "ask"), ("*.env.*", "ask"), ("*.env.example", "allow"),
     ]
-    assert set(primary["permission"]["task"]) == {"*", *set(config["agent"]) - {"egm"}}
+    assert set(primary["permission"]["task"]) == {"*", *set(config["agent"]) - {"dspec"}}
     assert "Omit task_id" in primary["prompt"]
     assert "foreground completion" in primary["prompt"]
 
@@ -84,10 +84,10 @@ def test_stage_required_reports_preserve_context_boundary(tmp_path: Path) -> Non
     destination = tmp_path / "candidate"
     config = json.loads(ADAPTER["install"](destination).read_text())
     bundle = destination / "bundle"
-    canonical = (bundle / "skills/egm-review/SKILL.md").read_text()
+    canonical = (bundle / "skills/dspec-review/SKILL.md").read_text()
     assert "include `zoom_out_report.md` path in" in canonical
     guide = " ".join((bundle / "docs/opencode.md").read_text().split())
-    prompt = config["agent"]["egm-zoom-out"]["prompt"]
+    prompt = config["agent"]["dspec-zoom-out"]["prompt"]
     for instructions in (prompt, guide):
         assert (
             "Read prior reports only when explicitly supplied and required by the canonical stage."
@@ -226,13 +226,13 @@ def test_required_reads_pass_env_rules(tmp_path: Path) -> None:
         rules = agent["permission"]["read"]
         for path in required:
             assert v1_read_effect(rules, os.path.relpath(path, worktree)) == "allow", (name, path)
-        secret = "ask" if name == "egm" else "deny"
+        secret = "ask" if name == "dspec" else "deny"
         for path in (".env", "app/.env", ".env.local", "app/.env.production", "prod.env"):
             assert v1_read_effect(rules, path) == secret, (name, path)
         assert v1_read_effect(rules, "app/.env.example") == "allow"
 
 
-@pytest.mark.parametrize("suffix", ["egm.env.candidate", "staging.ENV.d/candidate"])
+@pytest.mark.parametrize("suffix", ["dspec.env.candidate", "staging.ENV.d/candidate"])
 def test_env_matching_destination_is_rejected(tmp_path: Path, suffix: str) -> None:
     with pytest.raises(ValueError, match="read rules"):
         ADAPTER["install"](tmp_path / suffix)

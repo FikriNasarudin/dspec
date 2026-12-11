@@ -1,5 +1,6 @@
 # Copyright 2026 Google LLC.
 # SPDX-License-Identifier: Apache-2.0
+# DSpec modification: assert the OpenAI bundle ships the added skills.
 
 """Check document work in the combined OpenAI plugin."""
 
@@ -13,13 +14,13 @@ import zipfile
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILL = ROOT / "openai/skills/egm-in-chat"
+SKILL = ROOT / "openai/skills/dspec-in-chat"
 PACKER = runpy.run_path(str(ROOT / "scripts/pack_plugin.py"))
 
 
 def test_skill_source_stays_out_of_shared_skills() -> None:
-  assert not (ROOT / "skills/egm-in-chat").exists()
-  assert "egm-in-chat" not in PACKER["SKILLS"]
+  assert not (ROOT / "skills/dspec-in-chat").exists()
+  assert "dspec-in-chat" not in PACKER["SKILLS"]
 
 
 def test_skill_instructions() -> None:
@@ -31,7 +32,7 @@ def test_skill_instructions() -> None:
   assert "disable-model-invocation" not in frontmatter
   assert len(body.strip().encode("utf-8")) <= 24_000
   assert "Same-context review, not independent." in body
-  assert "full EGM" in body
+  assert "full DSpec" in body
 
 
 def test_skill_scenarios() -> None:
@@ -67,7 +68,7 @@ def test_skill_interface_and_icon() -> None:
       (SKILL / "agents/openai.yaml").read_text(encoding="utf-8"))
   assert metadata["policy"]["products"] == ["CHAT"]
   interface = metadata["interface"]
-  assert interface["display_name"] == "EGM in Chat"
+  assert interface["display_name"] == "DSpec in Chat"
   assert 25 <= len(interface["short_description"]) <= 64
   assert f"${SKILL.name}" in interface["default_prompt"]
   assert interface["brand_color"].lower() == "#1b6ef3"
@@ -86,7 +87,7 @@ def test_skill_interface_and_icon() -> None:
 def test_one_plugin_needs_no_local_executor() -> None:
   portable = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
   codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
-  assert portable["name"] == codex["name"] == "egm"
+  assert portable["name"] == codex["name"] == "dspec"
   assert not portable["extensions"]["com.openai"].get("requires_local_executor")
   assert not codex.get("requires_local_executor")
   assert not (ROOT / "openai/plugin.json").exists()
@@ -95,15 +96,16 @@ def test_one_plugin_needs_no_local_executor() -> None:
 
 def test_combined_bundle_contains_all_runtime_skills(tmp_path: Path) -> None:
   _, archive = PACKER["build"](ROOT, "openai", tmp_path / "first")
-  assert archive.name == "egm-openai.zip"
+  assert archive.name == "dspec-openai.zip"
   with zipfile.ZipFile(archive) as bundle:
     names = set(bundle.namelist())
     assert {p for p in names if p.endswith("/SKILL.md")} == {
         f"skills/{name}/SKILL.md" for name in (
-            "egm-bootstrap", "egm-brainstorm", "egm-draft", "egm-drift-report",
-            "egm-lite", "egm-resolve", "egm-review", "egm-review-loop", "egm-in-chat",
+            "dspec-bootstrap", "dspec-brainstorm", "dspec-draft", "dspec-drift-report",
+            "dspec-implement", "dspec-lite", "dspec-api-docs", "dspec-resolve",
+            "dspec-review", "dspec-review-loop", "dspec-testing", "dspec-in-chat",
         )
     }
     for name in ("SKILL.md", "agents/openai.yaml", "assets/icon.svg"):
-      assert bundle.read(f"skills/egm-in-chat/{name}") == (SKILL / name).read_bytes()
+      assert bundle.read(f"skills/dspec-in-chat/{name}") == (SKILL / name).read_bytes()
     assert not any(p.startswith(("chatgpt-web/", "openai/")) for p in names)

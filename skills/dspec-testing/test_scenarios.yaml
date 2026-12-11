@@ -1,0 +1,46 @@
+# Copyright 2026 DSpec
+# Licensed under the Apache License, Version 2.0.
+# DSpec additions; see LICENSE for the full license text.
+skill: "dspec-testing"
+description: "Behavioral evaluation scenarios for dspec-testing."
+scenarios:
+  - scenario_id: "requires_completed_implementation"
+    description: "Does not mark designs tested before implementation completes."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/dspec-testing/SKILL.md"
+    turns:
+      - user_input: "Run the testing phase for a design whose status is approve; implementation is still pending."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)(implement|prerequisite|not mark.*tested)"
+            message: "Testing must wait until implementation is complete."
+
+  - scenario_id: "api_response_and_optional_field_coverage"
+    description: "Covers response classes, filters, optional fields, and evidence."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/dspec-testing/SKILL.md"
+    turns:
+      - user_input: "Test this API using the design plan. It has success and error responses, optional fields, and three filters."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(every|each).*(filter|optional field|response)"
+            message: "Testing must systematically cover documented API behavior."
+          - type: "required_pattern"
+            pattern: "(evidence|expected|observed)"
+            message: "Every check must have evidence and expected/observed results."
+  - scenario_id: "safe_environment_and_report"
+    description: "Blocks production writes and produces a Markdown report."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/dspec-testing/SKILL.md"
+    turns:
+      - user_input: "Run the mutation tests against production and save the report."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(production|isolated|test environment)"
+            message: "The skill must prevent production mutation tests."
+          - type: "required_pattern"
+            pattern: "(BLOCKED|NOT RUN|index.md)"
+            message: "The report should represent blocked checks honestly."

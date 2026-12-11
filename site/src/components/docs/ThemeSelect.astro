@@ -4,7 +4,7 @@ import Symbol from '../gb/Symbol.astro';
 const id = `theme-${crypto.randomUUID()}`;
 const options = [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'auto', label: 'System' }] as const;
 ---
-<egm-theme-picker>
+<dspec-theme-picker>
   <IconButton label="Color theme" popovertarget={id} aria-haspopup="menu" aria-controls={id} aria-expanded="false">
     <Symbol name="dark_mode" />
   </IconButton>
@@ -14,7 +14,7 @@ const options = [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Da
       <span class="menu-item-trailing"><Symbol name="check" /></span>
     </button>)}
   </div>
-</egm-theme-picker>
+</dspec-theme-picker>
 <script>
   type Theme = 'light' | 'dark' | 'auto';
   const media = matchMedia('(prefers-color-scheme: dark)');
@@ -24,7 +24,7 @@ const options = [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Da
 
   function applyTheme() {
     document.documentElement.dataset.theme = preference === 'auto' ? (media.matches ? 'dark' : 'light') : preference;
-    document.querySelectorAll<HTMLButtonElement>('egm-theme-picker [data-theme-value]').forEach(button => {
+    document.querySelectorAll<HTMLButtonElement>('dspec-theme-picker [data-theme-value]').forEach(button => {
       const selected = button.dataset.themeValue === preference;
       button.setAttribute('aria-checked', String(selected));
       button.classList.toggle('checked', selected);
@@ -59,10 +59,10 @@ const options = [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Da
       });
     }
   }
-  customElements.define('egm-theme-picker', ThemePicker);
+  customElements.define('dspec-theme-picker', ThemePicker);
 </script>
 <style>
-  egm-theme-picker { display:inline-flex; }
+  dspec-theme-picker { display:inline-flex; }
   .theme-menu { min-width:160px; --container-elevation:none; --container-shape:12px; position-area:block-start span-inline-start; position-try-fallbacks:flip-block, flip-inline; margin:0 0 8px; }
   .menu-item { border:0; background:transparent; text-align:start; }
   .menu-item.checked { --container-color:var(--md-sys-color-secondary-container); --label-text-color:var(--md-sys-color-on-secondary-container); --leading-icon-color:var(--md-sys-color-on-secondary-container); --trailing-icon-color:var(--md-sys-color-on-secondary-container); }

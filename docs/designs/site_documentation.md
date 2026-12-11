@@ -110,7 +110,7 @@ This proposal has a separate scope. Issue #7 and the worked-example issue #58 re
 Astro keeps static output. Starlight supplies documentation layout, navigation, contents, search integration, and code rendering.
 The Astro content loader reads `docs/site/**/*.md`.
 Each collection entry ID is the file path below `docs/site/` without `.md`, and the route is `/` plus that ID.
-For example, `docs/site/skills/egm-review.md` has the route `/skills/egm-review`.
+For example, `docs/site/skills/dspec-review.md` has the route `/skills/dspec-review`.
 A `SKILL.md` file gives instructions to an AI assistant. The website does not render those files.
 Canonical skill instructions remain unchanged.
 

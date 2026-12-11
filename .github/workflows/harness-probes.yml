@@ -117,7 +117,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/cursor.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/cursor"
       - name: Verify native loader
         env:
-          EGM_CURSOR_BUNDLE: '${{ runner.temp }}/cursor/index.js'
+          DSPEC_CURSOR_BUNDLE: '${{ runner.temp }}/cursor/index.js'
         run: python -m pytest tests/unit/test_cursor.py
 
   opencode-probe:

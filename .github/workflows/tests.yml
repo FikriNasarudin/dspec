@@ -53,21 +53,21 @@ jobs:
       - name: Build without analytics
         run: |
           npm run build
-          cp dist/index.html "$RUNNER_TEMP/egm-without-analytics.html"
+          cp dist/index.html "$RUNNER_TEMP/dspec-without-analytics.html"
         env:
           PUBLIC_GA_MEASUREMENT_ID: ''
       - name: Build with synthetic analytics ID
         shell: bash
         run: |
-          npm run build 2>&1 | tee "$RUNNER_TEMP/egm-site-build.log"
-          if grep -Eq 'The collection "(i18n|docs)" does not exist or is empty|Entry docs → 404 was not found' "$RUNNER_TEMP/egm-site-build.log"; then
+          npm run build 2>&1 | tee "$RUNNER_TEMP/dspec-site-build.log"
+          if grep -Eq 'The collection "(i18n|docs)" does not exist or is empty|Entry docs → 404 was not found' "$RUNNER_TEMP/dspec-site-build.log"; then
             exit 1
           fi
         env:
           PUBLIC_GA_MEASUREMENT_ID: G-TEST
       - run: npm run check:docs
       - name: Verify browser consent ordering
-        run: npm run test:browser -- "$RUNNER_TEMP/egm-without-analytics.html"
+        run: npm run test:browser -- "$RUNNER_TEMP/dspec-without-analytics.html"
 
   lint:
     runs-on: ubuntu-24.04

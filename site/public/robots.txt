@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://egm.dev/sitemap-index.xml
+Sitemap: https://fikrinasarudin.github.io/dspec/sitemap-index.xml

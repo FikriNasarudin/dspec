@@ -1,7 +1,7 @@
 # Execution Instructions
 
-This file holds bundled execution rules shared across multiple Elephant-Goldfish
-Model (EGM) skills, plus drafting-only rules used strictly by `egm-draft`. Only
+This file holds bundled execution rules shared across multiple DSpec
+Model (DSpec) skills, plus drafting-only rules used strictly by `dspec-draft`. Only
 apply the sections referenced by the active skill.
 
 ## Plugin-Root Resource Paths
@@ -17,7 +17,7 @@ directories above each skill's folder (`<plugin-root>/skills/<skill-name>/`).
     `${CLAUDE_PLUGIN_ROOT}/resources/execution_instructions.md` (or
     `${CLAUDE_PLUGIN_ROOT}/<path>`).
 *   **Pathless `<SKILL>` injection**: If the harness injects a skill without its
-    file path, check `~/.gemini/config/plugins/egm/<path>`.
+    file path, check `~/.gemini/config/plugins/DSpec/<path>`.
 
 Pass spawned subagents the resolved absolute paths of their persona file and
 standard when `<plugin-root>` is known. A failed skill-relative lookup does not
@@ -29,26 +29,26 @@ the active skill's inline fallback only when file tools are unavailable.
 
 ## Subagent Delegation (Goldfish Isolation)
 
-Applies to subagent-spawning skills (`egm-bootstrap`, `egm-brainstorm`,
-`egm-review`, and `egm-review-loop`):
+Applies to subagent-spawning skills (`dspec-bootstrap`, `dspec-brainstorm`,
+`dspec-review`, and `dspec-review-loop`):
 
 A Goldfish runs in a fresh context with no conversation history. Spawn each
 subagent with your harness's subagent tool (Antigravity: `invoke_subagent`;
 Claude Code: `Agent`; Codex: `spawn_agent`). Each subagent is defined in
-`agents/<file>.md`, and its frontmatter `name` (for example `egm-zoom-out`) is
+`agents/<file>.md`, and its frontmatter `name` (for example `dspec-zoom-out`) is
 the subagent type to request where your harness registers named subagents.
 Otherwise spawn a general-purpose subagent and tell it to read that persona
 file first. Pass prompts verbatim and wait for the report. If your harness
-cannot nest subagents, use direct dispatch instead of `egm-synthesizer` (see
+cannot nest subagents, use direct dispatch instead of `dspec-synthesizer` (see
 [harnesses.md](../docs/harnesses.md)). If your harness has no subagent tool,
-follow the active skill's fallback rule (`egm-bootstrap` runs scout steps
-inline; `egm-review`, `egm-brainstorm`, and `egm-review-loop` stop and tell the
+follow the active skill's fallback rule (`dspec-bootstrap` runs scout steps
+inline; `dspec-review`, `dspec-brainstorm`, and `dspec-review-loop` stop and tell the
 user that a review in the same context is not a Goldfish review).
 
 ## Shared Design & Review Constraints
 
-Applies strictly to `egm-brainstorm`, `egm-draft`, and `egm-review` (not
-`egm-bootstrap`):
+Applies strictly to `dspec-brainstorm`, `dspec-draft`, and `dspec-review` (not
+`dspec-bootstrap`):
 
 *   **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, summaries, or review reports directly in
@@ -86,10 +86,10 @@ Applies strictly to `egm-brainstorm`, `egm-draft`, and `egm-review` (not
     first, then output visible chat text and invoke the gate alone to yield).
     Ask open-ended text inputs (such as file paths or lists) in plain chat.
 
-## Drafting-Only Execution Rules (`egm-draft` Only)
+## Drafting-Only Execution Rules (`dspec-draft` Only)
 
-Applies **strictly** during `egm-draft` (never during `egm-bootstrap`,
-`egm-review`, or other workflows):
+Applies **strictly** during `dspec-draft` (never during `dspec-bootstrap`,
+`dspec-review`, or other workflows):
 
 *   **Design-Only Scope**: You are strictly forbidden from
     writing, modifying, or building any production implementation files (e.g.,

@@ -42,7 +42,7 @@ test('empty report explicitly says no PRs matched', async () => {
 
 test('report counts inactivity since the latest force-push', async () => {
   const daysAgo = days => new Date(Date.now() - days * 86_400_000).toISOString();
-  const url = 'https://github.com/google/elephant-goldfish-model/pull/123';
+  const url = 'https://github.com/FikriNasarudin/dspec/pull/123';
   const pr = {
     number: 123, html_url: url, created_at: daysAgo(25), head: { sha: 'head' },
     user: { login: 'author' }, labels: [],

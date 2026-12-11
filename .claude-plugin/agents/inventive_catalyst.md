@@ -1,5 +1,5 @@
 ---
-name: egm-inventive-catalyst
+name: dspec-inventive-catalyst
 description: Contradiction elimination and inventive transforms reviewer.
 license: Apache-2.0
 tools: [Read, Grep, Glob]

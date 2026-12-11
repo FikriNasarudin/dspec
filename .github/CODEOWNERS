@@ -1,6 +1,6 @@
-# Code owners for Elephant-Goldfish Model (EGM)
+# Code owners for DSpec (DSpec)
 #
 # Require maintainer review on GitHub workflow and automation config changes.
-# Normal PRs are pre-filtered by automated triage before requesting @google/egm-maintainers.
+# Normal PRs are pre-filtered by automated triage before requesting @google/dspec-maintainers.
 
-.github/** @google/egm-maintainers
+.github/** @google/dspec-maintainers

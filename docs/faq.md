@@ -4,13 +4,13 @@
 
 **A**: Yes. Many.
 
-EGM is one of the ways teams are making LLMs work better. It is not *the* way.
+DSpec is one of the ways teams are making LLMs work better. It is not *the* way.
 There are others with different trade-offs. Regardless of the tool you choose,
 please remember: *You own the outcomes.*
 
-#### Q: What concrete artifacts does the EGM process produce?
+#### Q: What concrete artifacts does the DSpec process produce?
 
-**A**: EGM produces three core deliverables:
+**A**: DSpec produces three core deliverables:
 
 *   **Design Document**: A peer-reviewed technical specification that captures
     intent, system invariants, and strategic direction.
@@ -20,7 +20,7 @@ please remember: *You own the outcomes.*
     hierarchies) that provides high-quality context for future development
     loops.
 
-#### Q: Will SWEs become obsolete under EGM?
+#### Q: Will SWEs become obsolete under DSpec?
 
 **A**: In our opinion? No. However, code generation will be increasingly
 delegated to automated agents, shifting human engineering focus toward governing
@@ -32,7 +32,7 @@ intent and reviewing architectural decisions captured in design documents.
 become a bottleneck. The aim is to catch important problems before implementation;
 whether that saves time depends on the change and the quality of the review.
 
-We recommend putting an emphasis on prioritization, at least for now. Use EGM
+We recommend putting an emphasis on prioritization, at least for now. Use DSpec
 for "What's important now?", instead of everything, to avoid overloading your
 reviewing and release pipelines.
 
@@ -43,22 +43,22 @@ well-understood change. For uncertain or consequential changes, they may reduce
 rework by exposing missing decisions earlier.
 
 Compare total time, useful findings, and rework on your own tasks. Completing
-the EGM workflow alone does not demonstrate a productivity improvement.
+the DSpec workflow alone does not demonstrate a productivity improvement.
 
 #### Q: What does a review cost, and how long does it take?
 
-**A**: This answer covers the full review, `/egm-review`; for small changes,
+**A**: This answer covers the full review, `/dspec-review`; for small changes,
 see the last paragraph. Each reviewer is a fresh subagent, and most also read
 a document standard. The cost grows with these factors:
 
 *   **Reviewers and stages**: A full review runs five stages, numbered 5 to 9
-    in `egm-review`, one after another. Reviewers in the same stage can run in
+    in `dspec-review`, one after another. Reviewers in the same stage can run in
     parallel. For a design with an implementation plan, the
     `Consolidated report with all review rubrics` preset (uninterrupted mode)
     runs each stage once: 10 reviewer subagents. A design with no
     implementation plan gets Stages 5 to 8 only: 7 reviewers.
     The `Interactive review with all review rubrics` preset pauses after each
-    stage and runs Stages 7 and 9 through `egm-review-loop`. Each round of that
+    stage and runs Stages 7 and 9 through `dspec-review-loop`. Each round of that
     loop starts the stage's 3 reviewers again; it asks you before each new round
     and finishes after two clean rounds in a row. It also stops and asks you at
     5 rounds, where you can choose to continue, and on churn, when a new finding
@@ -66,7 +66,7 @@ a document standard. The cost grows with these factors:
     5, 6, and 8 can run once more after the design changes, and Stages 7 and 9
     can run their whole loop once more. An interactive review can therefore
     start many more than 10 reviewers, and the number depends on your choices.
-*   **Extra subagents**: When a run nests reviewers under `egm-synthesizer`
+*   **Extra subagents**: When a run nests reviewers under `dspec-synthesizer`
     (not every host can; see [Delegation](harnesses.md#delegation)), each stage
     or loop round that uses it adds a synthesizer, and the synthesizer may start
     two copies of each reviewer. Any reviewer that fails is started once more.
@@ -76,7 +76,7 @@ a document standard. The cost grows with these factors:
     also read `GoldfishContext`: the files you pass, the files the design links
     to inside the working directory, and any outside links or saved pages you
     approve. Some reviewers also search the code.
-*   **Your own session**: The main session runs `egm-resolve` after each loop
+*   **Your own session**: The main session runs `dspec-resolve` after each loop
     round and writes the reports, except those a synthesizer writes. An
     interactive review also waits for your answer at each checkpoint.
 
@@ -90,43 +90,43 @@ Two measured runs follow. Each is one run, not an average.
     1,398.7 seconds and reported 309,915 tokens. The five review stages took 17
     minutes 56 seconds, from the first Stage 5 reviewer start to the last Stage
     9 reviewer finish. Its review stages ran 9 reviewers; Stage 5 has since
-    added `egm-inventive-catalyst`. See the
-    [run report](https://github.com/google/elephant-goldfish-model/pull/103#issuecomment-6350669488).
+    added `dspec-inventive-catalyst`. See the
+    [run report](https://github.com/FikriNasarudin/dspec/pull/103#issuecomment-6350669488).
 *   **Claude Code, 2026-11-15**: Claude Code 2.1.325 reviewed a 169-line
     design with no implementation plan, in uninterrupted mode, one pass per
     stage, with reviewers dispatched directly. The main session used Opus 5.5.
     The reviewers were set to Sonnet by hand instead of using the main
     session's model. `GoldfishContext` held `README.md` and `docs/harnesses.md`.
-    That EGM version did not yet add `egm-inventive-catalyst` to Stage 5, so
+    That DSpec version did not yet add `dspec-inventive-catalyst` to Stage 5, so
     Stages 5 to 8 ran 6 reviewers. Claude Code reported 20,196 to 38,044 tokens
     per reviewer, 176,520 in total, and each reviewer took 27 to 44 seconds. A
     later Stage 7 re-audit of the revised 176-line design ran the same 3
     reviewers and used another 84,505 tokens.
     See the
-    [run report](https://github.com/google/elephant-goldfish-model/pull/412#issuecomment-6892400593).
+    [run report](https://github.com/FikriNasarudin/dspec/pull/412#issuecomment-6892400593).
 
 The run reports do not record the Antigravity run's model name or design size,
 whether its token count includes the reviewers' own sessions, or the Claude
 Code run's main-session tokens and total duration. No run measures an
-interactive review or `egm-review-loop`, and no record gives a cost in money.
+interactive review or `dspec-review-loop`, and no record gives a cost in money.
 
 On a plan with a usage limit, such as a subscription plan, a review can reach
 the limit before it finishes. On 2026-10-22, a Claude Cowork run of brainstorm,
 draft, and review (Opus 5.5 Medium) reached its usage limit during review
 Stage 8; see the
-[harness test record](https://github.com/google/elephant-goldfish-model/blob/main/TESTING.md#harness-test-record).
+[harness test record](https://github.com/FikriNasarudin/dspec/blob/main/TESTING.md#harness-test-record).
 If a review stops this way, you can run the remaining stages later, one at a
-time, with the `Step` input of `egm-review` (stage numbers `5` to `9`).
+time, with the `Step` input of `dspec-review` (stage numbers `5` to `9`).
 
 For a small, well-understood change, use
-[EGM Lite](../skills/egm-lite/SKILL.md) (`/egm-lite`) or your normal workflow
+[DSpec Lite](../skills/dspec-lite/SKILL.md) (`/dspec-lite`) or your normal workflow
 instead. Save the full review for uncertain or consequential designs, as the
 [answer on developer velocity](#q-does-this-workflow-degrade-developer-velocity)
 explains.
 
 #### Q: Is expecting design documentation to be complete enough for a zero-context agent realistic?
 
-**A**: Sometimes, but not always. EGM's approach captures strategy and an
+**A**: Sometimes, but not always. DSpec's approach captures strategy and an
 execution plan, with Goldfish agents improving the quality, but LLMs are still
 non-deterministic.
 
@@ -142,8 +142,8 @@ answer is the same as when you built things without AI."
 
 #### Q: How can I share a review example safely?
 
-**A**: Sharing is optional. EGM writes files locally and does not publish or
-send data (see [EGM data handling](privacy.md)).
+**A**: Sharing is optional. DSpec writes files locally and does not publish or
+send data (see [DSpec data handling](privacy.md)).
 
 Before publishing, remove secrets, credentials, personal names, internal paths
 or URLs, and private project data. Check both the design excerpt and the review
@@ -159,4 +159,4 @@ A useful example includes:
 *   The duration and cost.
 
 You can share sanitized examples in
-[Show and tell](https://github.com/google/elephant-goldfish-model/discussions/categories/show-and-tell).
+[Show and tell](https://github.com/FikriNasarudin/dspec/discussions/categories/show-and-tell).

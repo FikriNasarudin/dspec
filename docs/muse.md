@@ -5,7 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # Muse integration
 
-Muse loads EGM through its Claude-compatible plugin path: no Muse-native
+Muse loads DSpec through its Claude-compatible plugin path: no Muse-native
 manifest is needed. The plugin validates with all seven skills and all ten
 agent adapters supported: eight reviewers, the synthesizer, and the bootstrap
 orchestrator.
@@ -19,9 +19,9 @@ Install the whole plugin, including its personas and standards, from a local
 path:
 
 ```sh
-git clone https://github.com/google/elephant-goldfish-model.git
-muse plugins install ./elephant-goldfish-model --scope user
-muse plugins approve egm
+git clone https://github.com/FikriNasarudin/dspec.git
+muse plugins install ./dspec-model --scope user
+muse plugins approve DSpec
 ```
 
 `marketplace add` on this repository discovers zero plugins: Muse reads the
@@ -34,10 +34,10 @@ the plugin is enabled, but the ten agent definitions need
 `approve` before activation.
 
 Start a fresh session after installation. The skills surface as
-`plugin:egm:egm-*` with user-invocable-only activation; confirm with
+`plugin:dspec:dspec-*` with user-invocable-only activation; confirm with
 `muse skills list --source plugin`. That prints `plugin://` URIs, not
 filesystem paths; get the installed path from the `cache=` field of
-`muse plugins inspect egm`. Do not assume a particular cache directory,
+`muse plugins inspect DSpec`. Do not assume a particular cache directory,
 version, or checkout location.
 
 From `<plugin>/skills/<skill>/SKILL.md`, the plugin root is three parent
@@ -57,7 +57,7 @@ the plugin alone does not establish end-to-end workflow support.
 ## Fresh-context reviewers
 
 Muse imports the ten Claude adapters as supported agent
-definitions (`egm/egm-design`, `egm/egm-comprehension`, and so on), but
+definitions (`DSpec/dspec-design`, `DSpec/dspec-comprehension`, and so on), but
 every agent tool projection is unsupported: Claude tool allowlists do not
 restrict Muse reviewers, so do not assume reviewers are read-only. Inspect
 the available native subagent tool schema before dispatching; tool names can
@@ -68,8 +68,8 @@ paths to the persona, standards, target document, and explicitly selected
 reading list. Do not pass the parent transcript, private reasoning, or
 answers the document is supposed to explain. When named agents are
 unavailable, fall back to a general-purpose subagent that reads the persona
-file first. Match it by `name` frontmatter, not filename: `egm-design` is
-`agents/design_critic.md`. On Muse 1.4.14 the named `egm/egm-*`
+file first. Match it by `name` frontmatter, not filename: `dspec-design` is
+`agents/design_critic.md`. On Muse 1.4.14 the named `DSpec/dspec-*`
 definitions report `trusted_enabled` in the plugin inventory but spawning
 one is rejected (`agent_definition_unavailable`). General-purpose reviewers
 completed the fixture on 1.4.14. On 1.4.15 (R8339.1), named dispatch was still
@@ -77,7 +77,7 @@ rejected and generic reviewers failed with HTTP 400
 (`Recursive JSON schemas are not currently supported`). A generic child
 asked only to reply with a fixed string hit the same error on both 1.4.15
 and 1.4.24 (R9131.1).
-Track the regression in [#519](https://github.com/google/elephant-goldfish-model/issues/519).
+Track the regression in [#519](https://github.com/FikriNasarudin/dspec/issues/519).
 
 Require the reviewer to read its persona, target, and every supplied standard
 before returning findings. A missing read or inaccessible file is an incomplete
@@ -119,6 +119,6 @@ general-purpose reviewer fallback described above. The prompt named this guide
 and it ran headless with approvals simulated up front, so skill routing,
 interactive approval gates, and chat link rendering are untested; see the
 [harness test
-record](https://github.com/google/elephant-goldfish-model/blob/main/TESTING.md#harness-test-record).
+record](https://github.com/FikriNasarudin/dspec/blob/main/TESTING.md#harness-test-record).
 Installing or discovering the plugin alone does not establish end-to-end
 workflow support.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "DSpec Testing"
+  short_description: "Verify behavior and record test evidence"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#B54708"

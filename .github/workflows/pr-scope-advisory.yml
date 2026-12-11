@@ -106,7 +106,7 @@ jobs:
             }
 
             const advisoryLabel = "design-needed";
-            const signature = "<!-- egm-scope-advisory -->";
+            const signature = "<!-- dspec-scope-advisory -->";
 
             const comments = await github.paginate(
               github.rest.issues.listComments,

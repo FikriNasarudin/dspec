@@ -46,7 +46,7 @@ def evidence() -> tuple[list[dict], dict]:
                     '<task id="child" state="completed">\n<task_result>\n'
                     'Completed\n</task_result>\n</task>'
                 ),
-                'input': {'subagent_type': 'egm-zoom-out'},
+                'input': {'subagent_type': 'dspec-zoom-out'},
                 'time': {'start': 100, 'end': 130},
                 'metadata': {'sessionId': 'child', 'parentSessionId': 'parent'},
             },
@@ -55,7 +55,7 @@ def evidence() -> tuple[list[dict], dict]:
     child = {
         'info': {
             'id': 'child', 'parentID': 'parent', 'version': '1.18.29',
-            'agent': 'egm-zoom-out',
+            'agent': 'dspec-zoom-out',
         },
         'messages': [
             {'info': {'id': 'user-1', 'sessionID': 'child', 'role': 'user'}, 'parts': []},
@@ -152,7 +152,7 @@ def test_rejects_unreliable_or_conflicting_evidence(
     elif change == 'relative_path':
         part['state']['input']['filePath'] = 'agents/zoom_out.md'
     elif change == 'wrong_agent':
-        child['info']['agent'] = 'egm-comprehension'
+        child['info']['agent'] = 'dspec-comprehension'
     elif change == 'read_outside_task':
         part['state']['time']['start'] = 99
     elif change == 'missing_read_time':

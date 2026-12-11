@@ -39,10 +39,10 @@ CONFIG_PATH = ROOT / ".gemini" / "config.yaml"
 
 # review_pr.py imports its sibling pr_template.py, as it does when run as a script.
 sys.path.insert(0, str(SCRIPT_PATH.parent))
-_SPEC = importlib.util.spec_from_file_location("egm_review_pr", SCRIPT_PATH)
+_SPEC = importlib.util.spec_from_file_location("dspec_review_pr", SCRIPT_PATH)
 assert _SPEC and _SPEC.loader
 review_pr = importlib.util.module_from_spec(_SPEC)
-sys.modules["egm_review_pr"] = review_pr
+sys.modules["dspec_review_pr"] = review_pr
 _SPEC.loader.exec_module(review_pr)
 
 VALID_PR_BODY = (
@@ -183,8 +183,8 @@ def test_codeowners_scopes_auto_review_to_workflow_paths_only() -> None:
       for line in CODEOWNERS_PATH.read_text(encoding="utf-8").splitlines()
       if line.strip() and not line.strip().startswith("#")
   ]
-  assert "* @google/egm-maintainers" not in lines
-  assert ".github/** @google/egm-maintainers" in lines
+  assert "* @google/dspec-maintainers" not in lines
+  assert ".github/** @google/dspec-maintainers" in lines
 
 
 def test_config_loader_matches_stdlib_fallback() -> None:
@@ -264,7 +264,7 @@ def test_evaluate_sweep_gate_uses_author_association_dynamically() -> None:
           {
               "user": {"login": "github-actions[bot]", "type": "Bot"},
               "author_association": "NONE",
-              "body": "<!-- egm-triage-review:sha=1111111 -->\nOld SHA",
+              "body": "<!-- dspec-triage-review:sha=1111111 -->\nOld SHA",
           },
       ],
       issue_comments=[],
@@ -283,7 +283,7 @@ def test_evaluate_sweep_gate_uses_author_association_dynamically() -> None:
       reviews=[{
           "user": {"login": "github-actions[bot]", "type": "Bot"},
           "author_association": "NONE",
-          "body": "<!-- egm-triage-review:sha=deadbeef -->\nClean pass.",
+          "body": "<!-- dspec-triage-review:sha=deadbeef -->\nClean pass.",
       }],
       issue_comments=[],
       files=[{"filename": "README.md", "changes": 4}],
@@ -296,10 +296,10 @@ def test_sanitization_nonce_boundary_and_source_first_diff_packing() -> None:
   # Strips duplicate [High]: prefixes, BLUF labels, and neutralizes @mentions
   # with U+2060 while keeping email addresses intact.
   cleaned = review_pr.sanitize_comment_body(
-      "[High]: BLUF: Ping @google/egm-maintainers and `@alice` or ops@example.com"
+      "[High]: BLUF: Ping @google/dspec-maintainers and `@alice` or ops@example.com"
   )
   assert cleaned == (
-      "Ping @\u2060google/egm-maintainers and `@\u2060alice` or ops@example.com"
+      "Ping @\u2060google/dspec-maintainers and `@\u2060alice` or ops@example.com"
   )
 
   formatted = review_pr.format_inline_comment_body({
@@ -319,10 +319,10 @@ def test_sanitization_nonce_boundary_and_source_first_diff_packing() -> None:
       [],
       [],
       5,
-      repo="fork-owner/elephant-goldfish-model",
+      repo="fork-owner/dspec-model",
       boundary_nonce="deadbeef12345678",
   )
-  assert "fork-owner/elephant-goldfish-model" in prompt
+  assert "fork-owner/dspec-model" in prompt
   assert "<untrusted_pr_diff_deadbeef12345678>" in prompt
   assert prompt.count("</untrusted_pr_diff_deadbeef12345678>") == 1
 
@@ -330,7 +330,7 @@ def test_sanitization_nonce_boundary_and_source_first_diff_packing() -> None:
   diff_text, omitted = review_pr.build_diff_context(
       [
           {
-              "filename": "distributions/claude/skills/egm-review/SKILL.md",
+              "filename": "distributions/claude/skills/dspec-review/SKILL.md",
               "status": "modified",
               "additions": 10,
               "deletions": 0,
@@ -338,7 +338,7 @@ def test_sanitization_nonce_boundary_and_source_first_diff_packing() -> None:
               "patch": "@@ -1,1 +1,2 @@\n+" + ("m" * 300),
           },
           {
-              "filename": "skills/egm-review/SKILL.md",
+              "filename": "skills/dspec-review/SKILL.md",
               "status": "modified",
               "additions": 10,
               "deletions": 0,
@@ -348,7 +348,7 @@ def test_sanitization_nonce_boundary_and_source_first_diff_packing() -> None:
       ],
       max_bytes=450,
   )
-  assert "### File: skills/egm-review/SKILL.md" in diff_text
+  assert "### File: skills/dspec-review/SKILL.md" in diff_text
   assert any("distributions/claude/" in item for item in omitted)
 
 
@@ -622,7 +622,7 @@ def test_plan_pr_review_guards_missing_key_stale_sha_and_two_pass_flow(
 
   # Missing GEMINI_API_KEY skips cleanly on forks without failing CI.
   missing_key = review_pr.plan_pr_review(
-      repo="fork-user/elephant-goldfish-model",
+      repo="fork-user/dspec-model",
       pr_number=501,
       head_sha="abc12345",
       github_token="tok",
@@ -672,7 +672,7 @@ def test_plan_pr_review_guards_missing_key_stale_sha_and_two_pass_flow(
 
   # Stale workflow_run head_sha aborts before stamping a newer untested commit.
   stale_plan = review_pr.plan_pr_review(
-      repo="google/elephant-goldfish-model",
+      repo="FikriNasarudin/dspec",
       pr_number=501,
       head_sha="oldsha000",
       github_token="tok",
@@ -687,7 +687,7 @@ def test_plan_pr_review_guards_missing_key_stale_sha_and_two_pass_flow(
   # Clean Pass 1 short-circuits without paying for a Pass 2 disproof call.
   clean_calls: list[str] = []
   clean_plan = review_pr.plan_pr_review(
-      repo="google/elephant-goldfish-model",
+      repo="FikriNasarudin/dspec",
       pr_number=501,
       head_sha="abc12345",
       github_token="tok",
@@ -699,7 +699,7 @@ def test_plan_pr_review_guards_missing_key_stale_sha_and_two_pass_flow(
   assert len(clean_calls) == 1
   assert clean_plan["action"] == "clean_handoff"
   assert clean_plan["add_labels"] == ["triage: passed"]
-  assert clean_plan["team_reviewers"] == ["egm-maintainers"]
+  assert clean_plan["team_reviewers"] == ["dspec-maintainers"]
 
   # Candidate findings trigger an independent stateless Pass 2 disproof call.
   disproved_calls = 0
@@ -720,7 +720,7 @@ def test_plan_pr_review_guards_missing_key_stale_sha_and_two_pass_flow(
     return {"findings": []}
 
   disproved_plan = review_pr.plan_pr_review(
-      repo="google/elephant-goldfish-model",
+      repo="FikriNasarudin/dspec",
       pr_number=501,
       head_sha="abc12345",
       github_token="tok",
@@ -750,7 +750,7 @@ def test_plan_pr_review_guards_missing_key_stale_sha_and_two_pass_flow(
     }
 
   findings_plan = review_pr.plan_pr_review(
-      repo="google/elephant-goldfish-model",
+      repo="FikriNasarudin/dspec",
       pr_number=501,
       head_sha="abc12345",
       github_token="tok",
@@ -928,7 +928,7 @@ def test_plan_pr_review_promotes_working_fallback_model_for_pass_2(
   )
 
   plan = review_pr.plan_pr_review(
-      repo="google/elephant-goldfish-model",
+      repo="FikriNasarudin/dspec",
       pr_number=502,
       head_sha="beef1234",
       github_token="tok",
@@ -999,15 +999,15 @@ def test_deterministic_claude_bundle_parity_catches_drift_and_ignores_design_doc
   (mock_root / "scripts" / "pack_plugin.py").symlink_to(
       ROOT / "scripts" / "pack_plugin.py"
   )
-  (mock_root / "skills" / "egm-bootstrap").mkdir(parents=True)
-  (mock_root / "skills" / "egm-bootstrap" / "SKILL.md").symlink_to(
-      ROOT / "skills" / "egm-bootstrap" / "SKILL.md"
+  (mock_root / "skills" / "dspec-bootstrap").mkdir(parents=True)
+  (mock_root / "skills" / "dspec-bootstrap" / "SKILL.md").symlink_to(
+      ROOT / "skills" / "dspec-bootstrap" / "SKILL.md"
   )
-  (mock_root / "skills" / "egm-review").mkdir(parents=True)
-  (mock_root / "skills" / "egm-review" / "SKILL.md").symlink_to(
-      ROOT / "skills" / "egm-review" / "SKILL.md"
+  (mock_root / "skills" / "dspec-review").mkdir(parents=True)
+  (mock_root / "skills" / "dspec-review" / "SKILL.md").symlink_to(
+      ROOT / "skills" / "dspec-review" / "SKILL.md"
   )
-  (mock_root / "distributions" / "claude" / "skills" / "egm-bootstrap").mkdir(
+  (mock_root / "distributions" / "claude" / "skills" / "dspec-bootstrap").mkdir(
       parents=True
   )
   (
@@ -1015,17 +1015,17 @@ def test_deterministic_claude_bundle_parity_catches_drift_and_ignores_design_doc
       / "distributions"
       / "claude"
       / "skills"
-      / "egm-bootstrap"
+      / "dspec-bootstrap"
       / "SKILL.md"
   ).write_text("old context\n-old\n+old\n")
-  (mock_root / "distributions" / "claude" / "skills" / "egm-review").mkdir(
+  (mock_root / "distributions" / "claude" / "skills" / "dspec-review").mkdir(
       parents=True
   )
   (
-      mock_root / "distributions" / "claude" / "skills" / "egm-review" / "SKILL.md"
-  ).symlink_to(ROOT / "skills" / "egm-review" / "SKILL.md")
+      mock_root / "distributions" / "claude" / "skills" / "dspec-review" / "SKILL.md"
+  ).symlink_to(ROOT / "skills" / "dspec-review" / "SKILL.md")
 
-  # Regression for PR #409: modifying skills/egm-bootstrap/SKILL.md without
+  # Regression for PR #409: modifying skills/dspec-bootstrap/SKILL.md without
   # syncing distributions/claude/ short-circuits with 0 LLM calls.
   pr_409_payload = {
       "number": 409,
@@ -1041,7 +1041,7 @@ def test_deterministic_claude_bundle_parity_catches_drift_and_ignores_design_doc
       "labels": [{"name": "triage: passed"}],
   }
   pr_409_files = [{
-      "filename": "skills/egm-bootstrap/SKILL.md",
+      "filename": "skills/dspec-bootstrap/SKILL.md",
       "status": "modified",
       "sha": "0000000000000000000000000000000000000409",
       "additions": 1,
@@ -1072,7 +1072,7 @@ def test_deterministic_claude_bundle_parity_catches_drift_and_ignores_design_doc
     return {"findings": []}
 
   plan_409 = review_pr.plan_pr_review(
-      repo="google/elephant-goldfish-model",
+      repo="FikriNasarudin/dspec",
       pr_number=409,
       head_sha="40900001",
       github_token="tok",
@@ -1089,19 +1089,19 @@ def test_deterministic_claude_bundle_parity_catches_drift_and_ignores_design_doc
   assert plan_409["remove_labels"] == ["triage: passed"]
   comments = plan_409["review_payload"]["comments"]
   assert len(comments) == 1
-  assert comments[0]["path"] == "skills/egm-bootstrap/SKILL.md"
-  assert "pack_plugin.py --target claude --output /tmp/egm-pack" in comments[0]["body"]
+  assert comments[0]["path"] == "skills/dspec-bootstrap/SKILL.md"
+  assert "pack_plugin.py --target claude --output /tmp/dspec-pack" in comments[0]["body"]
 
   # Matching Git blob SHAs (like PR #412) pass deterministic parity cleanly.
   synced_findings, synced_checked = review_pr.check_claude_bundle_parity(
       [
           {
-              "filename": "skills/egm-review/SKILL.md",
+              "filename": "skills/dspec-review/SKILL.md",
               "status": "modified",
               "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
           },
           {
-              "filename": "distributions/claude/skills/egm-review/SKILL.md",
+              "filename": "distributions/claude/skills/dspec-review/SKILL.md",
               "status": "modified",
               "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
           },
@@ -1213,15 +1213,15 @@ def test_repo_inventory_and_false_positive_filter_prevent_pr_410_regressions(
                     " (`agents/design_critic.md`,"
                     " `agents/implementation_readiness.md`,"
                     " `agents/zoom_out.md`, `agents/comprehension.md`) instead"
-                    " of the repository's `agents/egm-*.md` filenames"
+                    " of the repository's `agents/dspec-*.md` filenames"
                 ),
-                "fix": "Update the agent paths to `agents/egm-design.md`",
+                "fix": "Update the agent paths to `agents/dspec-design.md`",
             },
         ]
     }
 
   plan_410 = review_pr.plan_pr_review(
-      repo="google/elephant-goldfish-model",
+      repo="FikriNasarudin/dspec",
       pr_number=410,
       head_sha="6fe8a89c",
       github_token="tok",
@@ -1236,9 +1236,9 @@ def test_repo_inventory_and_false_positive_filter_prevent_pr_410_regressions(
   assert "- agents/design_critic.md" in prompts_seen[0]
   assert plan_410["action"] == "clean_handoff"
   assert plan_410["add_labels"] == ["triage: passed"]
-  assert plan_410["team_reviewers"] == ["egm-maintainers"]
+  assert plan_410["team_reviewers"] == ["dspec-maintainers"]
 
-  # Converse check: genuine broken path claims (`agents/egm-design.md` or a
+  # Converse check: genuine broken path claims (`agents/dspec-design.md` or a
   # file deleted in the PR) are preserved and NOT filtered out.
   kept = review_pr.filter_false_positive_findings(
       [
@@ -1248,7 +1248,7 @@ def test_repo_inventory_and_false_positive_filter_prevent_pr_410_regressions(
               "line": 211,
               "summary": (
                   "Section 3 references nonexistent agent file path"
-                  " `agents/egm-design.md` instead of `agents/design_critic.md`"
+                  " `agents/dspec-design.md` instead of `agents/design_critic.md`"
               ),
               "fix": "Use `agents/design_critic.md`",
           },

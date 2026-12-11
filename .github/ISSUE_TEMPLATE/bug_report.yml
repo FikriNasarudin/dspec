@@ -41,6 +41,6 @@ body:
     id: evidence
     attributes:
       label: Environment and evidence
-      description: Include the host, version, EGM commit or version, and relevant logs. Remove secrets and private project data.
+      description: Include the host, version, DSpec commit or version, and relevant logs. Remove secrets and private project data.
     validations:
       required: false

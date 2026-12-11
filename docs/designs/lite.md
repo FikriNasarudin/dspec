@@ -243,17 +243,17 @@ The EGM-Lite capability is implemented across the following package files:
 
 | File Path | Type | Purpose & Reason for Existence |
 | :-------- | :--- | :----------------------------- |
-| `skills/egm-lite/SKILL.md` | Skill Definition | Implements the decoupled 5-phase state machine with Adaptive Gating (`/egm-lite` -> `checklist` -> spec review (the user can skip it) -> `exec` -> `review` -> resolution). |
-| `skills/egm-lite/agents/openai.yaml` | Host Metadata | Declares extension interface, display names, and brand styling for OpenAI/Codex. |
-| `skills/egm-lite/assets/icon.svg` | Vector Artwork | Self-contained 24x24 dual-facet icon (Spark) adhering to the EGM design system. |
-| `skills/egm-lite/TEST.md` | Unit Tests | Verification test scenarios testing decoupled phase gating and persona switching. |
-| `skills/egm-lite/test_scenarios.yaml` | Evaluation Benchmark | Benchmark test suite evaluating model adherence to the 5-phase EGM-Lite protocol. |
+| `skills/dspec-lite/SKILL.md` | Skill Definition | Implements the decoupled 5-phase state machine with Adaptive Gating (`/egm-lite` -> `checklist` -> spec review (the user can skip it) -> `exec` -> `review` -> resolution). |
+| `skills/dspec-lite/agents/openai.yaml` | Host Metadata | Declares extension interface, display names, and brand styling for OpenAI/Codex. |
+| `skills/dspec-lite/assets/icon.svg` | Vector Artwork | Self-contained 24x24 dual-facet icon (Spark) adhering to the EGM design system. |
+| `skills/dspec-lite/TEST.md` | Unit Tests | Verification test scenarios testing decoupled phase gating and persona switching. |
+| `skills/dspec-lite/test_scenarios.yaml` | Evaluation Benchmark | Benchmark test suite evaluating model adherence to the 5-phase EGM-Lite protocol. |
 
 ### Verification Plan
 
 The EGM-Lite protocol is validated through deterministic behavioral evaluation
-suites (`skills/egm-lite/test_scenarios.yaml`), protocol checklists
-(`skills/egm-lite/TEST.md`), and unit tests (`pytest tests/unit`).
+suites (`skills/dspec-lite/test_scenarios.yaml`), protocol checklists
+(`skills/dspec-lite/TEST.md`), and unit tests (`pytest tests/unit`).
 
 Verification enforces six core behavioral invariants:
 

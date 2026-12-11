@@ -47,9 +47,9 @@ This integration delivers:
     (`agents/inventive_catalyst.md`), featuring a self-contained inlined catalog
     of 10 software engineering patterns for zero-I/O execution.
 2.  Integration of the persona into the upstream Goldfish shootdown swarm in
-    [skills/egm-brainstorm/SKILL.md](../../skills/egm-brainstorm/SKILL.md).
+    [skills/dspec-brainstorm/SKILL.md](../../skills/dspec-brainstorm/SKILL.md).
 3.  Integration of the persona into **Step 5 (Initial Strategic Review)** in
-    [skills/egm-review/SKILL.md](../../skills/egm-review/SKILL.md), pairing with
+    [skills/dspec-review/SKILL.md](../../skills/dspec-review/SKILL.md), pairing with
     `egm-zoom-out` to audit foundational trade-offs before detailed reviews.
 
 --------------------------------------------------------------------------------
@@ -113,7 +113,7 @@ Control) spanning both single-process tools and distributed systems.
 *   **Harness-Specific Modals**: Introducing custom interactive question modals
     (such as `ask_question`) is out of scope. The persona runs as a standard
     peer in the automated shootdown swarm, adhering to the plain-text
-    interaction constraints of `skills/egm-brainstorm/SKILL.md`.
+    interaction constraints of `skills/dspec-brainstorm/SKILL.md`.
 *   **Redundant Catalog File**: Authoring a separate
     `resources/triz_patterns.md` document is out of scope. To avoid
     dual-maintenance debt and runtime drift, the pattern catalog lives strictly
@@ -243,14 +243,14 @@ Otherwise, for each finding, include:
 #### A. Upstream Brainstorming Integration (`/egm-brainstorm`)
 
 1.  **Skill Table Update**: Add `Inventive Catalyst` to the table of Goldfish
-    Brainstorming Lenses in `skills/egm-brainstorm/SKILL.md`:
+    Brainstorming Lenses in `skills/dspec-brainstorm/SKILL.md`:
 
     | Lens / Persona | Core Objective | Key Questions Challenged |
     | :------------- | :------------- | :----------------------- |
     | **7. Inventive Catalyst** | Contradiction elimination & inventive transforms | *What fundamental trade-off is this design accepting as inevitable? How can we resolve this conflict using proven software transforms to achieve the Ideal Final Result without compromise?* |
 
 2.  **Synthesizer Dispatch Update**: In `agents/synthesizer.md` and
-    `skills/egm-brainstorm/SKILL.md`, update the subagent dispatch list for
+    `skills/dspec-brainstorm/SKILL.md`, update the subagent dispatch list for
     `Mode: BRAINSTORM`:
 
     *   Update `Reviewers` to include `egm-inventive-catalyst`.
@@ -265,7 +265,7 @@ Otherwise, for each finding, include:
 #### B. Review Loop Integration (`/egm-review`)
 
 1.  **Step 5 (Initial Strategic Review) Pairing**: In
-    `skills/egm-review/SKILL.md`, update `Subflow: Zoom Out Review` (Step 5) to
+    `skills/dspec-review/SKILL.md`, update `Subflow: Zoom Out Review` (Step 5) to
     spawn **two parallel high-altitude auditors**:
     *   `egm-zoom-out`: Audits for YAGNI, over-engineering, and root-problem
         alignment against `zoom-out-standard.md`.
@@ -347,7 +347,7 @@ Otherwise, for each finding, include:
     `ask_question`) in `/egm-brainstorm` allowing users to selectively toggle
     individual Goldfish personas on or off before each shootdown.
 *   **Pros**: Allows granular per-session customization.
-*   **Cons**: Violates `skills/egm-brainstorm/SKILL.md` Constraint 2 (no
+*   **Cons**: Violates `skills/dspec-brainstorm/SKILL.md` Constraint 2 (no
     structured question tools during ideation), depends on a structured
     question tool that only some harnesses have, and adds user friction.
 *   **Reason for Rejection**: The automated parallel swarm handles reviews
@@ -448,7 +448,7 @@ checkpoints at each stage.
         are recorded directly into `zoom_out_report.md` without altering
         `goldfish_review_report.md`'s strict Blocker/Major/Nit defect schema.
 
-#### 4. `skills/egm-brainstorm/SKILL.md` (Modify)
+#### 4. `skills/dspec-brainstorm/SKILL.md` (Modify)
 
 *   **Type / Scope**: Core Skill Workflow
 *   **Rationale**: Register `egm-inventive-catalyst` in the brainstorming
@@ -469,7 +469,7 @@ checkpoints at each stage.
         suggested for each, its secondary trade-offs, and the Ideal Final
         Result.
 
-#### 5. `skills/egm-review/SKILL.md` (Modify)
+#### 5. `skills/dspec-review/SKILL.md` (Modify)
 
 *   **Type / Scope**: Review Orchestrator
 *   **Rationale**: Integrate `egm-inventive-catalyst` into Step 5 (Initial
@@ -556,16 +556,16 @@ using `pytest tests/unit/test_link_integrity.py`.
 *   **Rationale**: Ensure automated test coverage for the 7-lens swarm and Step
     5 Catalyst integration across all harnesses.
 *   **Proposed Changes**:
-    *   `skills/egm-brainstorm/TEST.md`: Update test expectations and lens
+    *   `skills/dspec-brainstorm/TEST.md`: Update test expectations and lens
         enumeration to include Inventive Catalyst (7 lenses).
-    *   `skills/egm-review/TEST.md`: Update Step 5 test expectation to verify
+    *   `skills/dspec-review/TEST.md`: Update Step 5 test expectation to verify
         Initial Strategic Review with parallel Zoom Out and Catalyst execution.
-    *   `skills/egm-brainstorm/test_scenarios.yaml`: Add behavioral test
+    *   `skills/dspec-brainstorm/test_scenarios.yaml`: Add behavioral test
         scenarios asserting that the `## Analysis` section names an inventive
         contradiction, the catalog pattern suggested for it, and its secondary
         trade-offs, plus a scenario validating the "No false compromise
         detected" early-exit guardrail when the input is already optimal.
-    *   `skills/egm-review/test_scenarios.yaml`: Add scenarios validating
+    *   `skills/dspec-review/test_scenarios.yaml`: Add scenarios validating
         detection of false architectural compromises in Step 5 and the early-exit
         guardrail.
     *   `tests/unit/test_frontmatter.py`: Add validation asserting frontmatter

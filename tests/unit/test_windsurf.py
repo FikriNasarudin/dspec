@@ -8,14 +8,14 @@ from pathlib import Path
 from .test_harnesses import EXPECTED_SKILLS, frontmatter
 
 GOLDFISH_SWARM_SKILLS = frozenset(
-    {"egm-brainstorm", "egm-review", "egm-review-loop"}
+    {"dspec-brainstorm", "dspec-review", "dspec-review-loop"}
 )
 
 
 def test_windsurf_adapter_routes_to_shared_skills_without_copied_text(
     repo_root: Path,
 ) -> None:
-  rule = repo_root / ".windsurf/rules/egm.md"
+  rule = repo_root / ".windsurf/rules/DSpec.md"
   assert rule.is_file()
   rule_cfg = frontmatter(rule)
   assert rule_cfg["trigger"] == "model_decision"
@@ -44,5 +44,5 @@ def test_windsurf_adapter_routes_to_shared_skills_without_copied_text(
       assert "subagent delegation is unavailable" not in text
       assert "stop" not in text
 
-    if skill_name == "egm-bootstrap":
+    if skill_name == "dspec-bootstrap":
       assert "inline" in text

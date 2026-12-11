@@ -1,5 +1,5 @@
 // Run one request per build. A GitHub outage must not block the documentation.
-export const githubStars = fetch('https://api.github.com/repos/google/elephant-goldfish-model', {
+export const githubStars = fetch('https://api.github.com/repos/FikriNasarudin/dspec', {
   headers: {
     Accept: 'application/vnd.github+json',
     ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),

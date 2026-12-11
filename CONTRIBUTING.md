@@ -1,4 +1,4 @@
-# Contributing to the Elephant-Goldfish Model (EGM) Plugin
+# Contributing to DSpec
 
 We welcome contributions! We all benefit when new ideas, skills, and reviewer
 perspectives are shared across the open-source community.
@@ -10,7 +10,7 @@ in [Contribution Tracks & Workflow](#contribution-tracks--workflow); this
 section points to them.
 
 For your first contribution, choose an unclaimed
-[good first issue](https://github.com/google/elephant-goldfish-model/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22).
+[good first issue](https://github.com/FikriNasarudin/dspec/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22).
 Comment on the issue to say you want to work on it. Confirm your
 [Google CLA coverage](#contributor-license-agreement-cla) and run the checks
 listed in the issue before you open a PR.
@@ -19,7 +19,7 @@ listed in the issue before you open a PR.
     [PR template](.github/PULL_REQUEST_TEMPLATE.md).
 *   **New feature, architectural change, or anything over the Track 1
     limits:** open a
-    [feature proposal issue](https://github.com/google/elephant-goldfish-model/issues/new?template=feature_proposal.yml)
+    [feature proposal issue](https://github.com/FikriNasarudin/dspec/issues/new?template=feature_proposal.yml)
     and follow the Track 2 steps. Existing design docs are listed in
     [docs/designs/README.md](docs/designs/README.md).
 
@@ -29,11 +29,11 @@ branch, follow the [test setup in TESTING.md](TESTING.md), and run
 [PR template](.github/PULL_REQUEST_TEMPLATE.md) and record the result. A
 small fix like this does not need a prior issue or design document.
 
-For usage questions, use [Discussions Q&A](https://github.com/google/elephant-goldfish-model/discussions/categories/q-a).
+For usage questions, use [Discussions Q&A](https://github.com/FikriNasarudin/dspec/discussions/categories/q-a).
 
 ## Design Principles
 
-These general principles guide development of the EGM framework:
+These general principles guide development of the DSpec framework:
 
 *   **Humans Own the Outcomes**: AI is an exploration and review partner, but
     human engineers remain responsible for all design decisions and code.
@@ -72,20 +72,20 @@ PRs exceeding these limits without an approved design doc receive an advisory la
 ### Track 2: Feature / Architectural Change (Two-Stage Alignment)
 Any new skill, persona, or change exceeding `100` non-test
 lines (or touching `>= 3` core files in `skills/` or `agents/`)
-follows the EGM Spec-Driven Development process:
+follows the DSpec Spec-Driven Development process:
 
 1.  **Reach Out & Align (`design-ready`)**:
     Before investing in a large implementation or full specification, open a
-    [Feature / Architectural Inquiry Issue](https://github.com/google/elephant-goldfish-model/issues/new?template=feature_proposal.yml)
+    [Feature / Architectural Inquiry Issue](https://github.com/FikriNasarudin/dspec/issues/new?template=feature_proposal.yml)
     (`.github/ISSUE_TEMPLATE/feature_proposal.yml`) outlining the problem
     statement and proposed `Goals` vs. `Non-Goals`. We recommend using
-    `/egm-brainstorm` to complete this section. Maintainers will review and apply
+    `/dspec-brainstorm` to complete this section. Maintainers will review and apply
     `design-ready` once aligned on direction.
 
 2.  **Draft & Review Design Specification**:
     Draft a technical design specification under `docs/designs/<name>.md`. We
-    recommend using `/egm-draft`, and registering it in [`docs/designs/README.md`](docs/designs/README.md).
-    We also recommend running `/egm-review docs/designs/<name>.md` to stress-test
+    recommend using `/dspec-draft`, and registering it in [`docs/designs/README.md`](docs/designs/README.md).
+    We also recommend running `/dspec-review docs/designs/<name>.md` to stress-test
     the proposal.
 
 3.  **Submit a Design Doc PR and wait for `pr-ready`**:
@@ -138,7 +138,7 @@ explicitly. For example, pass `--type Task` to `gh issue create` for a Task.
 
 When a maintainer confirms a duplicate, use GitHub's `Duplicate of #123` comment
 and preserve any unique reproduction steps or PR links on the canonical issue.
-Ask usage questions in [Discussions Q&A](https://github.com/google/elephant-goldfish-model/discussions/categories/q-a).
+Ask usage questions in [Discussions Q&A](https://github.com/FikriNasarudin/dspec/discussions/categories/q-a).
 
 Before commenting on a PR, read the current diff and existing review threads.
 Reply in the existing thread when it covers the finding. For a new finding, cite

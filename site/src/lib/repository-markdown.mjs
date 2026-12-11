@@ -3,20 +3,20 @@ import { statSync } from 'node:fs';
 
 // Astro relocates this module during prerendering. npm runs from site/.
 const root = resolve(process.cwd(), '..');
-const repository = 'https://github.com/google/elephant-goldfish-model/blob/main/';
+const repository = 'https://github.com/FikriNasarudin/dspec/blob/main/';
 
 export function repositoryLink(url, file, image = false) {
   if (/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url) || /[\[\]]/.test(url)) return url;
   const sourcePath = relative(root, file).replaceAll('\\', '/');
   const target = new URL(url, repository + sourcePath);
-  const path = decodeURIComponent(target.pathname.replace('/google/elephant-goldfish-model/blob/main/', ''));
+  const path = decodeURIComponent(target.pathname.replace('/FikriNasarudin/dspec/blob/main/', ''));
   const local = resolve(root, path);
   const boundary = relative(root, local);
-  if (boundary.startsWith('..') || target.origin !== 'https://github.com' || !target.pathname.startsWith('/google/elephant-goldfish-model/blob/main/')) {
+  if (boundary.startsWith('..') || target.origin !== 'https://github.com' || !target.pathname.startsWith('/FikriNasarudin/dspec/blob/main/')) {
     throw new Error(`Repository reference escapes the repository: ${url} in ${file}`);
   }
   const directory = statSync(local).isDirectory();
-  if (image) return `https://raw.githubusercontent.com/google/elephant-goldfish-model/main/${target.pathname.split('/blob/main/')[1]}${target.search}${target.hash}`;
+  if (image) return `https://raw.githubusercontent.com/FikriNasarudin/dspec/main/${target.pathname.split('/blob/main/')[1]}${target.search}${target.hash}`;
   if (directory) target.pathname = target.pathname.replace('/blob/main/', '/tree/main/');
   return target.href;
 }

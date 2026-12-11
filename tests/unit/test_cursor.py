@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 @pytest.fixture
 def installed(tmp_path: Path) -> Path:
     """Reproduce the documented copy, without another host's manifest."""
-    package = tmp_path / "Cursor candidate café" / "egm"
+    package = tmp_path / "Cursor candidate café" / "DSpec"
     package.mkdir(parents=True)
     for name in (".cursor-plugin", "skills", "agents", "resources", "docs"):
         shutil.copytree(ROOT / name, package / name)
@@ -68,7 +68,7 @@ def test_reviewers_use_canonical_personas(installed: Path, name: str) -> None:
         "name", "description", "model", "readonly", "permissionMode", "is_background",
     }
     text = adapter.read_text(encoding="utf-8")
-    paths = re.findall(r"EGM_ROOT/([\w/.-]+\.md)", text)
+    paths = re.findall(r"DSPEC_ROOT/([\w/.-]+\.md)", text)
     assert paths == [f"agents/{name}.md"]
     assert all((installed / path).is_file() for path in paths)
     assert "incomplete review" in text
@@ -101,25 +101,25 @@ def test_relocated_package_keeps_all_canonical_resources(installed: Path) -> Non
 
 
 def test_host_rule_and_guide_keep_failure_and_artifact_contracts() -> None:
-    rule = ROOT / ".cursor-plugin/rules/egm.mdc"
+    rule = ROOT / ".cursor-plugin/rules/dspec.mdc"
     assert frontmatter(rule)["alwaysApply"] is True
     text = " ".join(rule.read_text(encoding="utf-8").split())
     for contract in (
-        "EGM_ROOT/docs/cursor.md", "absolute file paths", "Never resume",
+        "DSPEC_ROOT/docs/cursor.md", "absolute file paths", "Never resume",
         "human approval gates", "stop the stage", "Do not simulate",
     ):
         assert contract in text
     guide = " ".join((ROOT / "docs/cursor.md").read_text(encoding="utf-8").split())
-    assert "EGM artifact directory: <path>" in guide
+    assert "DSpec artifact directory: <path>" in guide
     assert "Grok Bot remains a separate, unverified surface" in guide
     assert "No complete Cursor workflow trace parser is supplied" in guide
 
 
 def test_installed_cursor_native_loader(installed: Path) -> None:
     """Opt-in probe of the actual pinned loader, with no CLI main or model call."""
-    bundle_path = os.environ.get("EGM_CURSOR_BUNDLE")
+    bundle_path = os.environ.get("DSPEC_CURSOR_BUNDLE")
     if not bundle_path:
-        pytest.skip("Set EGM_CURSOR_BUNDLE for the pinned native offline probe")
+        pytest.skip("Set DSPEC_CURSOR_BUNDLE for the pinned native offline probe")
     bundle = Path(bundle_path).resolve()
     pins = {
         ("Darwin", "arm64"): "f6bd8dece34b56431ee74f1ac827e032d054381085e7da7088e85abdd1008330",
@@ -148,7 +148,7 @@ loaded.filename = filename
 loaded.paths = Module._nodeModulePaths(require('node:path').dirname(filename))
 loaded._compile(source.replace(entry,
   'module.exports=__webpack_require__("../cursor-plugins/dist/index.js")'), filename)
-loaded.exports.Y__(packageRoot, 'egm').then(plugin => {
+loaded.exports.Y__(packageRoot, 'DSpec').then(plugin => {
   console.log(JSON.stringify({
     skills: plugin.skills.map(skill => skill.name),
     agents: plugin.agents.map(({ name, model, permissionMode }) => ({ name, model, permissionMode })),

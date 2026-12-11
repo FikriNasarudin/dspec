@@ -23,7 +23,7 @@
   --md-sys-color-surface-container-high: light-dark(#e9ebee, #23272d);
   --md-sys-color-on-surface: light-dark(#1f1f1f, #e8eaed);
   --md-sys-color-on-surface-variant: light-dark(#5f6368, #9aa0a6);
-  --egm-color-text: light-dark(#45494f, #b3b8bf);
+  --dspec-color-text: light-dark(#45494f, #b3b8bf);
   --md-sys-color-outline: light-dark(#80868b, #5f6368);
   --md-sys-color-outline-variant: light-dark(#dadce0, #2b3037);
 
@@ -33,11 +33,10 @@
   --md-sys-color-primary-container: light-dark(#e8f0fe, #0b57d0);
   --md-sys-color-on-primary-container: light-dark(#041e49, #d3e3fd);
 
-  /* Brand Semantic Roles: GM3 Primary Tonal Duo (P1-H)
-     Elephant (Primary 50/70) and Goldfish (Orange 60/70) with accessible on-colors.
-     Keep in sync with public/favicon.svg. */
-  --egm-color-elephant: light-dark(#1b6ef3, #7cacf8);
-  --egm-color-goldfish: light-dark(#e86e00, #ff8d41);
+  /* Workflow illustration colors: blue for drafting and orange for review.
+     The project mark uses the same blue/orange pair from public/favicon.svg. */
+  --dspec-color-elephant: light-dark(#1b6ef3, #7cacf8);
+  --dspec-color-goldfish: light-dark(#e86e00, #ff8d41);
 
   /* Secondary: focus ring and links */
   --md-sys-color-secondary: light-dark(#0b57d0, #a8c7fa);

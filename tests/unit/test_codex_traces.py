@@ -191,9 +191,9 @@ def test_brace_expanded_cat_counts_each_printed_file(tmp_path: Path) -> None:
     successful_reads = runpy.run_path(
         str(ROOT / "tests/integration/test_codex.py")
     )["successful_reads"]
-    skills = _write_skills(tmp_path, ("egm-brainstorm", "egm-draft", "egm-review"))
+    skills = _write_skills(tmp_path, ("dspec-brainstorm", "dspec-draft", "dspec-review"))
     command = (f"pwd; cat {tmp_path.as_posix()}"
-               "/skills/{egm-brainstorm,egm-draft,egm-review}/SKILL.md")
+               "/skills/{dspec-brainstorm,dspec-draft,dspec-review}/SKILL.md")
     output = "".join(path.read_text(encoding="utf-8") for path in skills.values())
 
     assert successful_reads(_cat_trace(tmp_path, command, output)) == set(skills.values())
@@ -203,22 +203,22 @@ def test_brace_expanded_cat_requires_each_file_in_output(tmp_path: Path) -> None
     successful_reads = runpy.run_path(
         str(ROOT / "tests/integration/test_codex.py")
     )["successful_reads"]
-    skills = _write_skills(tmp_path, ("egm-brainstorm", "egm-draft"))
-    command = f"cat {tmp_path.as_posix()}" "/skills/{egm-brainstorm,egm-draft}/SKILL.md"
-    output = skills["egm-draft"].read_text(encoding="utf-8")
+    skills = _write_skills(tmp_path, ("dspec-brainstorm", "dspec-draft"))
+    command = f"cat {tmp_path.as_posix()}" "/skills/{dspec-brainstorm,dspec-draft}/SKILL.md"
+    output = skills["dspec-draft"].read_text(encoding="utf-8")
 
-    assert successful_reads(_cat_trace(tmp_path, command, output)) == {skills["egm-draft"]}
+    assert successful_reads(_cat_trace(tmp_path, command, output)) == {skills["dspec-draft"]}
 
 
 @pytest.mark.parametrize(
     "operand",
     [
-        "skills/{egm-draft}/SKILL.md", "skills/egm-{a..c}/SKILL.md",
-        "skills/${HOME,egm-draft}/SKILL.md", "'skills/{egm-draft,egm-a}/SKILL.md'",
-        "skills/\\{egm-draft,egm-a\\}/SKILL.md",
-        "skills/{egm-draft,egm-a}/SKILL.md # both",
-        "skills/" + "{egm-draft,egm-a}" * 5 + "/SKILL.md",
-        "skills/{egm-draft,egm-a" + ",x" * 16 + "}/SKILL.md",
+        "skills/{dspec-draft}/SKILL.md", "skills/dspec-{a..c}/SKILL.md",
+        "skills/${HOME,dspec-draft}/SKILL.md", "'skills/{dspec-draft,dspec-a}/SKILL.md'",
+        "skills/\\{dspec-draft,dspec-a\\}/SKILL.md",
+        "skills/{dspec-draft,dspec-a}/SKILL.md # both",
+        "skills/" + "{dspec-draft,dspec-a}" * 5 + "/SKILL.md",
+        "skills/{dspec-draft,dspec-a" + ",x" * 16 + "}/SKILL.md",
     ],
     ids=(
         "single-option", "sequence", "parameter-expansion", "quoted", "escaped",
@@ -229,7 +229,7 @@ def test_unexpandable_braces_are_rejected(tmp_path: Path, operand: str) -> None:
     successful_reads = runpy.run_path(
         str(ROOT / "tests/integration/test_codex.py")
     )["successful_reads"]
-    skills = _write_skills(tmp_path, ("egm-draft", "egm-a"))
+    skills = _write_skills(tmp_path, ("dspec-draft", "dspec-a"))
     output = "".join(path.read_text(encoding="utf-8") for path in skills.values())
 
     command = f"cat {tmp_path.as_posix()}/{operand}"

@@ -128,7 +128,7 @@ sequenceDiagram
 ### Phase 3: Isolated Verification (The Goldfish)
 
 *   **Command**: `/egm-review`
-*   **Execution**: The [review skill](../../skills/egm-review/SKILL.md) defines
+*   **Execution**: The [review skill](../../skills/dspec-review/SKILL.md) defines
     the full five-stage review and the presets for reviewing just the feature
     spec or implementation plan. Where needed, the skill identifies the boundary
     between those two parts of the document.

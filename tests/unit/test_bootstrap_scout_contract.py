@@ -1,7 +1,7 @@
 # Copyright 2026 Google LLC.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Pin the egm-bootstrap scout failure contract.
+"""Pin the dspec-bootstrap scout failure contract.
 
 The behavior itself is model-driven and covered by the
 `bootstrap_scout_failure_is_loud`, `bootstrap_swarm_incomplete_report`, and
@@ -19,9 +19,9 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-SKILL = ROOT / "skills/egm-bootstrap/SKILL.md"
-SCHEMA = ROOT / "skills/egm-bootstrap/references/worker-return.schema.json"
-SCENARIOS = ROOT / "skills/egm-bootstrap/test_scenarios.yaml"
+SKILL = ROOT / "skills/dspec-bootstrap/SKILL.md"
+SCHEMA = ROOT / "skills/dspec-bootstrap/references/worker-return.schema.json"
+SCENARIOS = ROOT / "skills/dspec-bootstrap/test_scenarios.yaml"
 DESIGN = ROOT / "docs/designs/bootstrap.md"
 
 
@@ -67,12 +67,12 @@ def skill_text() -> str:
         # path: rerunning with the directory as path would reclassify it as a
         # root blueprint and replace its component sections.
         ("final report lists ranges, reason, and rerun command from the original path",
-         r"print its path relative to `path`, the uncovered `path:start-end` ranges, the reason, and the rerun command `egm-bootstrap path=<path>`"),
+         r"print its path relative to `path`, the uncovered `path:start-end` ranges, the reason, and the rerun command `dspec-bootstrap path=<path>`"),
     ],
 )
 def test_scout_failure_contract(clause: str, pattern: str) -> None:
   assert re.search(pattern, skill_text()), (
-      f"egm-bootstrap SKILL.md no longer states: {clause}"
+      f"dspec-bootstrap SKILL.md no longer states: {clause}"
   )
 
 
@@ -118,7 +118,7 @@ def test_scout_failure_scenario_keeps_good_chunks_and_marks_gap() -> None:
     assert needle in forbidden, f"scenario no longer forbids {needle!r}"
   # Kept symbols, marker, directory, range, reason, rerun from original path.
   for needle in ("\\b(covered_fn", "documentation incomplete", "test_dir", "1965",
-                 "timed out", "egm-bootstrap", "repo_root"):
+                 "timed out", "dspec-bootstrap", "repo_root"):
     assert needle in required, f"scenario no longer requires {needle!r}"
   # A bare 'short' alternative would also match 'shortly', so it must not return.
   assert "|short|" not in required
@@ -147,7 +147,7 @@ def test_rerun_scenario_removes_marker_and_keeps_human_notes() -> None:
   forbidden = patterns(scenario, "forbidden_pattern")
   required = patterns(scenario, "required_pattern")
   assert "documentation incomplete" in forbidden, "marker must be forbidden after coverage"
-  assert "egm-bootstrap" in forbidden, "a rerun command must be forbidden after coverage"
+  assert "dspec-bootstrap" in forbidden, "a rerun command must be forbidden after coverage"
   for needle in ("uncovered_fn", "\\b(covered_fn", "maintainer note"):
     assert needle in required, f"rerun scenario no longer requires {needle!r}"
 

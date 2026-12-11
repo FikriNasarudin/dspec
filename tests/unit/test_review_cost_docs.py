@@ -1,7 +1,7 @@
 # Copyright 2026 Google LLC.
 # SPDX-License-Identifier: Apache-2.0
 
-"""Keep the review cost FAQ in step with the egm-review stage reviewers."""
+"""Keep the review cost FAQ in step with the dspec-review stage reviewers."""
 
 from pathlib import Path
 import re
@@ -10,7 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLE = "### Stage Specifications (Stages 5-9)"
-NOT_REVIEWERS = {"egm-synthesizer", "egm-bootstrap-orchestrator"}
+NOT_REVIEWERS = {"dspec-synthesizer", "dspec-bootstrap-orchestrator"}
 
 
 def flat(path: str) -> str:
@@ -28,7 +28,7 @@ def reviewer_names() -> set[str]:
 
 def stage_reviewers() -> dict[str, list[str]]:
   """Return the reviewers each row of the stage table starts, in order."""
-  skill = (ROOT / "skills/egm-review/SKILL.md").read_text(encoding="utf-8")
+  skill = (ROOT / "skills/dspec-review/SKILL.md").read_text(encoding="utf-8")
   if TABLE not in skill:
     return {}
   rows = skill.split(TABLE, 1)[1].split("\n### ", 1)[0]
@@ -37,18 +37,18 @@ def stage_reviewers() -> dict[str, list[str]]:
   for line in rows.splitlines():
     row = re.match(r"\|\s*\*\*(\d): [^|]*\|[^|]*\|([^|]*)\|", line)
     if row:
-      found = re.findall(r"egm-[a-z-]+", row.group(2))
+      found = re.findall(r"dspec-[a-z-]+", row.group(2))
       stages[row.group(1)] = [
           name for i, name in enumerate(found)
           if name in known and name not in found[:i]]
   return stages
 
 
-def test_review_cost_counts_match_egm_review() -> None:
+def test_review_cost_counts_match_dspec_review() -> None:
   stages = stage_reviewers()
   assert sorted(stages) == ["5", "6", "7", "8", "9"], (
       f"Could not read the Stage 5-9 reviewers from the '{TABLE}' table in "
-      f"skills/egm-review/SKILL.md (found {stages}). If the skill changed, "
+      f"skills/dspec-review/SKILL.md (found {stages}). If the skill changed, "
       "recheck the counts in docs/faq.md and docs/getting_started.md, then "
       "update this parser.")
   assert all(stages.values()), stages

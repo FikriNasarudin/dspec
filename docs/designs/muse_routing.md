@@ -65,14 +65,14 @@ required marker, confirmation language, and fallback stay synchronized.
 Stage 2 changes the following files and no others unless implementation
 evidence identifies a necessary additional regression test:
 
-- `skills/egm-bootstrap/SKILL.md`
-- `skills/egm-brainstorm/SKILL.md`
-- `skills/egm-draft/SKILL.md`
-- `skills/egm-drift-report/SKILL.md`
-- `skills/egm-lite/SKILL.md`
-- `skills/egm-resolve/SKILL.md`
-- `skills/egm-review/SKILL.md`
-- `skills/egm-review-loop/SKILL.md`
+- `skills/dspec-bootstrap/SKILL.md`
+- `skills/dspec-brainstorm/SKILL.md`
+- `skills/dspec-draft/SKILL.md`
+- `skills/dspec-drift-report/SKILL.md`
+- `skills/dspec-lite/SKILL.md`
+- `skills/dspec-resolve/SKILL.md`
+- `skills/dspec-review/SKILL.md`
+- `skills/dspec-review-loop/SKILL.md`
 - `docs/muse.md`, removing its "no skill routes" statement and adding the
   artifact-directory rule above
 - `docs/harnesses.md` and `TESTING.md`

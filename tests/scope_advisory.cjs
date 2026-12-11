@@ -8,7 +8,7 @@ const { test } = require('node:test')
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
 const evaluate = new AsyncFunction('github', 'context', 'core', readFileSync(0, 'utf8'))
-const signature = '<!-- egm-scope-advisory -->'
+const signature = '<!-- dspec-scope-advisory -->'
 const legacy = 'advisory: design-doc-suggested'
 const validator = `${__dirname}/../.github/scripts/pr_template.py`
 

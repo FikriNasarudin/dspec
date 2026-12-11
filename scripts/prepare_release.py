@@ -64,20 +64,20 @@ def prepare(root: Path, tag: str, output: Path, commit: str) -> None:
         checksums = []
         for target in ("claude", "openai"):
             _, archive = build(root, target, output / "build")
-            destination = output / f"egm-{target}-{version}.zip"
+            destination = output / f"dspec-{target}-{version}.zip"
             archive.rename(destination)
             digest = hashlib.sha256(destination.read_bytes()).hexdigest()
             checksums.append(f"{digest}  {destination.name}\n")
         (output / "SHA256SUMS").write_text("".join(checksums), encoding="utf-8")
         (output / "RELEASE_NOTES.md").write_text(
-            f"# EGM {version}\n\nDeclared source: `{commit}`\nTag: `{tag}`\n\n"
+            f"# DSpec {version}\n\nDeclared source: `{commit}`\nTag: `{tag}`\n\n"
             "Local source identity is caller-supplied and is not verified by this script. "
             "Publish only workflow-built candidates after exact-artifact checks.\n\n"
             "Runtime archives: Claude and OpenAI. Verify downloads with "
             "`sha256sum -c SHA256SUMS`.\n\n"
             "For CI-built candidates, verify each ZIP with "
-            "`gh attestation verify FILE --repo google/elephant-goldfish-model "
-            "--signer-workflow google/elephant-goldfish-model/.github/workflows/release.yml "
+            "`gh attestation verify FILE --repo FikriNasarudin/dspec "
+            "--signer-workflow FikriNasarudin/dspec/.github/workflows/release.yml "
             "--source-ref refs/heads/main`. "
             "Provenance identifies the main-branch workflow run; the tagged source "
             "commit is recorded above. Local builds have no attestation.\n\n"

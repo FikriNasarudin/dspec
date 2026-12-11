@@ -76,7 +76,7 @@ The table below lists each file in the adapter and its contract.
 | Path | Role | Constraint |
 | --- | --- | --- |
 | `.windsurf/rules/egm.md` | Workspace routing and Goldfish isolation rule | Uses `trigger: model_decision` frontmatter and stays at or below 20 lines |
-| `.windsurf/workflows/egm-*.md` | Seven slash-command pointers to `skills/egm-*/SKILL.md` | Stays at or below 15 lines with zero copied skill prose |
+| `.windsurf/workflows/egm-*.md` | Seven slash-command pointers to `skills/dspec-*/SKILL.md` | Stays at or below 15 lines with zero copied skill prose |
 | `docs/harnesses.md` | User-facing host status record | Marks Windsurf experimental and notes missing live isolation evidence |
 | `tests/unit/test_windsurf.py` | Offline contract test | Verifies rule frontmatter, skill parity, target paths, and isolation split |
 
@@ -87,12 +87,12 @@ execution follows four rules:
 
 1. Cascade reads `.windsurf/workflows/egm-<workflow>.md` and
    `.windsurf/rules/egm.md`.
-2. Cascade resolves `skills/egm-<workflow>/SKILL.md`, `agents/*.md`, and
+2. Cascade resolves `skills/dspec-<workflow>/SKILL.md`, `agents/*.md`, and
    `resources/document_standards/*.md` relative to the workspace root.
 3. Single-session and inline-capable workflows (`egm-draft`, `egm-resolve`,
    `egm-drift-report`, `egm-bootstrap`) run in the active session. In
    `egm-bootstrap`, Cascade runs scout steps inline when no subagent tool
-   exists, matching [egm-bootstrap](../../skills/egm-bootstrap/SKILL.md).
+   exists, matching [egm-bootstrap](../../skills/dspec-bootstrap/SKILL.md).
 4. Goldfish swarm workflows (`egm-brainstorm`, `egm-review`, `egm-review-loop`)
    require isolated, read-only subagents with zero parent history. Before
    executing reviewer prompts, the workflow wrapper instructs Cascade to stop
@@ -111,13 +111,13 @@ execution follows four rules:
 Windsurf Cascade uses plain chat responses when no structured question widget
 is available. The adapter preserves every human pause from the canonical skills:
 
-- [Brainstorm](../../skills/egm-brainstorm/SKILL.md): wait for user readiness
+- [Brainstorm](../../skills/dspec-brainstorm/SKILL.md): wait for user readiness
   before Goldfish dispatch and wait for brief approval before handoff.
-- [Draft](../../skills/egm-draft/SKILL.md): wait for intake sign-off, section
+- [Draft](../../skills/dspec-draft/SKILL.md): wait for intake sign-off, section
   approvals, and output path approval.
-- [Review](../../skills/egm-review/SKILL.md): wait for preset selection and
+- [Review](../../skills/dspec-review/SKILL.md): wait for preset selection and
   stage pause choices once subagent delegation exists.
-- [Resolve](../../skills/egm-resolve/SKILL.md): present proposed fixes and
+- [Resolve](../../skills/dspec-resolve/SKILL.md): present proposed fixes and
   contested items and wait for explicit user approval before editing files.
 
 ## Verification and release gates

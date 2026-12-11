@@ -11,16 +11,16 @@ review, understand, and explain every submitted change.
 2. **Interactive Code Review**: Contributors must directly defend their changes
    in review. Copying maintainer review comments into an LLM and pasting
    unverified model responses back into review threads is prohibited.
-3. **EGM Design Requirement & Two-Stage Alignment**: Contributors planning features
+3. **DSpec Design Requirement & Two-Stage Alignment**: Contributors planning features
    or large changes (`> 100` non-test lines or `>= 3` core files in `skills/` or
    `agents/`) should:
    * **a)** Reach out to maintainers first via a
-     [Feature Inquiry Issue](https://github.com/google/elephant-goldfish-model/issues/new?template=feature_proposal.yml)
+     [Feature Inquiry Issue](https://github.com/FikriNasarudin/dspec/issues/new?template=feature_proposal.yml)
      (`.github/ISSUE_TEMPLATE/feature_proposal.yml`) to receive
      `design-ready`.
-   * **b)** Submit and merge a full EGM design document PR
-     (`docs/designs/<name>.md` authored via `/egm-brainstorm`, `/egm-draft`,
-     and `/egm-review`, referencing the issue with `Refs #<issue>`) so
+   * **b)** Submit and merge a full DSpec design document PR
+     (`docs/designs/<name>.md` authored via `/dspec-brainstorm`, `/dspec-draft`,
+     and `/dspec-review`, referencing the issue with `Refs #<issue>`) so
      maintainers can apply `pr-ready` to the Feature Inquiry Issue.
    * **c)** Submit and merge an implementation PR of the approved design into
      the codebase (`Closes #<issue>`).

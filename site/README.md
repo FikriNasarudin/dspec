@@ -1,6 +1,6 @@
-# egm.dev
+# DSpec site
 
-Website and documentation for the Elephant-Goldfish Model, served at https://egm.dev from
+Website and documentation for DSpec, served at https://fikrinasarudin.github.io/dspec from
 GitHub Pages.
 
 | Light | Dark |
@@ -37,13 +37,10 @@ GitHub Pages.
 - Theme only through gBreeze tokens (`src/styles/tokens.css`) and the
   components' documented custom properties. Do not restyle component boxes.
 - Keep skill names and commands identical to the repository README.
-- **Explainer video**: `src/components/Explainer.astro` renders a self-hosted
-  poster inside a button and creates the `youtube-nocookie.com` iframe only
-  after the visitor clicks play.
-- **Cookies and analytics (`egm.dev` only)**: The EGM plugin itself collects zero
-  telemetry. On the canonical `https://egm.dev` site only (when the build sets
+- **Cookies and analytics (`https://fikrinasarudin.github.io/dspec` only)**: The DSpec plugin itself collects zero
+  telemetry. On the canonical `https://fikrinasarudin.github.io/dspec` site only (when the build sets
   `PUBLIC_GA_MEASUREMENT_ID` and
-  `window.location.hostname === 'egm.dev'`), the page loads Google Cookie
+  `window.location.hostname === 'fikrinasarudin.github.io'`), the page loads Google Cookie
   Notification Bar (`cookienotificationbar.min.js`). Google Analytics 4
   (`gtag.js`) loads only after the bar reports an affirmative accepted choice
   with `loaded.detail.required === true`. Pending, rejected, absent, and failed
@@ -82,7 +79,7 @@ These are integration regression checks, not a live Google library audit.
 ## Skill icons
 
 `src/components/SkillIcon.astro` imports the canonical
-`../skills/egm-*/assets/icon.svg` files with `?url`. The website and plugin packages
+`../skills/dspec-*/assets/icon.svg` files with `?url`. The website and plugin packages
 use these same assets. Do not copy them into `public/` or redraw them in components.
 Each decorative glyph is 28px inside a 40px circle using the existing surface
 tokens, with an adjacent skill name or command providing its accessible label.

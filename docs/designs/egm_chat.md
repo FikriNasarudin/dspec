@@ -109,7 +109,7 @@ Use plugin version `0.2.0` for the release candidate. The current manifests are 
 
 Use the existing `--target openai` build and `egm-openai.zip`. Keep the `egm` identity, version scheme, marketplace entry, and public listing. Do not create a second plugin manifest or `chatgpt-web` target.
 
-Store the document skill in `openai/skills/egm-in-chat/`. The OpenAI packer places its runtime files at `skills/egm-in-chat/` alongside the eight canonical skills, including `egm-lite`, using the same path-safety and reproducibility checks. The Claude build and repository-based coding-harness skill discovery retain those eight canonical skills.
+Store the document skill in `openai/skills/dspec-in-chat/`. The OpenAI packer places its runtime files at `skills/dspec-in-chat/` alongside the eight canonical skills, including `egm-lite`, using the same path-safety and reproducibility checks. The Claude build and repository-based coding-harness skill discovery retain those eight canonical skills.
 
 The main compatibility decision is to remove `requires_local_executor` from `plugin.json` and `.codex-plugin/plugin.json`. This affects more than the directory ZIP. Codex catalog installs use the repository root through `.agents/plugins/marketplace.json` (`source: "./"`). Workspace marketplace imports use that same path. Those installs receive the change when they update after #464 merges, before directory publication. The existing OpenAI listing changes only after a new version is published.
 
@@ -184,7 +184,7 @@ It would also blur the line between same-context and independent review.
 ### Implementation PR #464
 
 - #435 is merged and #414 has maintainer-controlled `pr-ready`.
-- `openai/skills/egm-in-chat/` contains `SKILL.md`, `TEST.md`, `test_scenarios.yaml`, `agents/openai.yaml`, and `assets/icon.svg`, following `skills/egm-review/`. There is no separate plugin manifest.
+- `openai/skills/dspec-in-chat/` contains `SKILL.md`, `TEST.md`, `test_scenarios.yaml`, `agents/openai.yaml`, and `assets/icon.svg`, following `skills/dspec-review/`. There is no separate plugin manifest.
 - Unit tests check the new skill's frontmatter, load limit, scenarios, and icon, because the shared tests only scan `skills/`.
 - Unit tests check that the existing OpenAI archive has the same `egm` identity, contains all nine skills and their runtime assets, omits `requires_local_executor` in both manifests, and is reproducible. The Claude archive has eight skills. Both archives must include `egm-lite`; only OpenAI includes `egm-in-chat`. Missing or symlinked document-skill files fail before output.
 - `ruff check .` and `python -m pytest tests/unit` pass.

@@ -1,0 +1,31 @@
+# Copyright 2026 DSpec
+# Licensed under the Apache License, Version 2.0.
+# DSpec additions; see LICENSE for the full license text.
+skill: "dspec-implement"
+description: "Behavioral evaluation scenarios for dspec-implement."
+scenarios:
+  - scenario_id: "requires_approved_design"
+    description: "Does not implement a design that has not passed review."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/dspec-implement/SKILL.md"
+    turns:
+      - user_input: "Implement this design. Its status is draft and review found a blocker."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(approve|blocking|review)"
+            message: "Implementation must stop until review passes."
+  - scenario_id: "vertical_tdd_and_final_integration"
+    description: "Uses per-slice TDD, dependencies, and final integration checks."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/dspec-implement/SKILL.md"
+    turns:
+      - user_input: "Implement the approved design with two independent slices and one dependent slice."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(red-green-refactor|failing test|dependencies)"
+            message: "Each slice must follow TDD and respect dependencies."
+          - type: "required_pattern"
+            pattern: "(integration|combined)"
+            message: "The completed slices must be checked together."

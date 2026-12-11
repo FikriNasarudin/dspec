@@ -2,7 +2,7 @@
 
 # GitHub Copilot CLI integration
 
-Experimental adapter for [issue #147](https://github.com/google/elephant-goldfish-model/issues/147).
+Experimental adapter for [issue #147](https://github.com/FikriNasarudin/dspec/issues/147).
 Workflow execution and reviewer isolation remain unverified. This guide does
 not establish support for Copilot in VS Code or the cloud agent.
 
@@ -11,7 +11,7 @@ not establish support for Copilot in VS Code or the cloud agent.
 The offline reference version is GitHub Copilot CLI **1.0.82**.
 Use the existing Agent Plugins 1.0 root `plugin.json`. Copilot-specific profiles
 live in `com.github.copilot/agents/`. Issue
-[#375](https://github.com/google/elephant-goldfish-model/issues/375) tracks
+[#375](https://github.com/FikriNasarudin/dspec/issues/375) tracks
 experimental workspace discovery for GitHub Copilot in VS Code.
 `.vscode/settings.json` uses two deprecated compatibility settings.
 `chat.agentSkillsLocations` maps `skills`.
@@ -23,16 +23,16 @@ the session runs. Do not copy only `skills/` or install the profile directory al
 The root manifest takes precedence over the Claude compatibility manifest.
 No Copilot hooks, MCP servers, or replacement manifest are required.
 
-Set `EGM_ROOT` to the absolute path of the candidate checkout:
+Set `DSPEC_ROOT` to the absolute path of the candidate checkout:
 
 ```sh
-EGM_ROOT=/absolute/path/to/elephant-goldfish-model
-git -C "$EGM_ROOT" rev-parse HEAD
+DSPEC_ROOT=/absolute/path/to/dspec-model
+git -C "$DSPEC_ROOT" rev-parse HEAD
 copilot --version
-COPILOT_OFFLINE=true copilot --plugin-dir "$EGM_ROOT" plugin list
+COPILOT_OFFLINE=true copilot --plugin-dir "$DSPEC_ROOT" plugin list
 ```
 
-The last command must list `egm` under external plugins. It checks registration,
+The last command must list `DSpec` under external plugins. It checks registration,
 not reviewer execution. For a separate profile, set `COPILOT_HOME` to a new
 directory. This does not disable every user-level skill or project instruction.
 Inspect the host inventories before any live test.
@@ -40,19 +40,19 @@ Inspect the host inventories before any live test.
 After explicit authorization for model usage, start Copilot from the target project:
 
 ```sh
-copilot --plugin-dir "$EGM_ROOT" --add-dir "$EGM_ROOT" --agent egm:egm
+copilot --plugin-dir "$DSPEC_ROOT" --add-dir "$DSPEC_ROOT" --agent dspec:dspec
 ```
 
 In the first message, supply the absolute package root and requested skill:
 
 ```text
-EGM package root: /absolute/path/to/elephant-goldfish-model
-Read that package's docs/copilot.md and run egm-brainstorm.
-EGM artifact directory: .dev/docs
+DSpec package root: /absolute/path/to/dspec-model
+Read that package's docs/copilot.md and run dspec-brainstorm.
+DSpec artifact directory: .dev/docs
 ```
 
-Use `egm-draft` or `egm-review` in later requests. Provide the target document
-for review. Use the `egm:egm` entry agent so the host mapping loads before a skill.
+Use `dspec-draft` or `dspec-review` in later requests. Provide the target document
+for review. Use the `dspec:DSpec` entry agent so the host mapping loads before a skill.
 Selecting a reviewer as the main session does not establish a fresh Goldfish context.
 Check `/agent` for name conflicts before use; personal profiles can override package profiles.
 
@@ -74,27 +74,27 @@ Read the guide and canonical skill from that root before delegation.
 - Preserve spaces and Unicode characters in paths. Do not split paths on whitespace.
 - Stop if any required resource is unavailable. Never substitute a project file.
 
-`<EGM_ROOT>` in a profile is a task-supplied path, not an environment expansion.
+`<DSPEC_ROOT>` in a profile is a task-supplied path, not an environment expansion.
 This adapter does not assume that Copilot expands variables inside Markdown bodies.
 
 ## Native delegation
 
 Use Copilot's native custom-agent delegation tool. Inspect its exposed schema.
 Select the registered profile by its namespaced ID; do not invent tool arguments.
-Map each canonical persona name to `egm:<name>` for native delegation.
+Map each canonical persona name to `dspec:<name>` for native delegation.
 The entry profile permits `agent` for delegation and `edit` for artifacts.
 Each reviewer permits only `read` and `search`. Reviewers cannot delegate or write reports.
 
 | Profile | Canonical persona |
 | --- | --- |
-| `egm:egm-design` | `agents/design_critic.md` |
-| `egm:egm-codebase-details` | `agents/codebase_details.md` |
-| `egm:egm-comprehension` | `agents/comprehension.md` |
-| `egm:egm-implementation-readiness` | `agents/implementation_readiness.md` |
-| `egm:egm-structural` | `agents/structural.md` |
-| `egm:egm-style` | `agents/style.md` |
-| `egm:egm-zoom-out` | `agents/zoom_out.md` |
-| `egm:egm-inventive-catalyst` | `agents/inventive_catalyst.md` |
+| `dspec:dspec-design` | `agents/design_critic.md` |
+| `dspec:dspec-codebase-details` | `agents/codebase_details.md` |
+| `dspec:dspec-comprehension` | `agents/comprehension.md` |
+| `dspec:dspec-implementation-readiness` | `agents/implementation_readiness.md` |
+| `dspec:dspec-structural` | `agents/structural.md` |
+| `dspec:dspec-style` | `agents/style.md` |
+| `dspec:dspec-zoom-out` | `agents/zoom_out.md` |
+| `dspec:dspec-inventive-catalyst` | `agents/inventive_catalyst.md` |
 
 Start a new native child for every reviewer invocation, including repeat reviews.
 Use a task that contains only the requested mode, target, line ranges, persona,
@@ -129,7 +129,7 @@ question and wait when a structured question tool is unavailable. A missing tool
 does not grant approval. Do not enable autopilot to bypass these gates.
 
 Write artifacts to the working directory unless the user supplies
-`EGM artifact directory: <path>`. Resolve relative artifact paths against that
+`DSpec artifact directory: <path>`. Resolve relative artifact paths against that
 working directory. Preserve the skill's filenames and report their final paths.
 Keep artifact writes in the main session; reviewers return findings only.
 
@@ -142,7 +142,7 @@ preservation in a relocated package. They do not call a model.
 With CLI 1.0.82 installed, include its offline native discovery check:
 
 ```sh
-EGM_COPILOT_OFFLINE=1 pytest tests/unit
+DSPEC_COPILOT_OFFLINE=1 pytest tests/unit
 ```
 
 On 2026-10-24, CLI 1.0.82 loaded all eight profiles and seven skills from the
@@ -166,8 +166,8 @@ The inspected macOS arm64 CLI binary has SHA-256
 Representative native records, with the local root abbreviated as `<package>`:
 
 ```json
-{"id":"egm:egm-design","source":"plugin","path":"<package>/com.github.copilot/agents/egm-design.agent.md","tools":["read","search"],"userInvocable":false,"mcpServers":{}}
-{"name":"egm-review","commandName":"egm:egm-review","source":"plugin","path":"<package>/skills/egm-review/SKILL.md","enabled":true}
+{"id":"dspec:dspec-design","source":"plugin","path":"<package>/com.github.copilot/agents/dspec-design.agent.md","tools":["read","search"],"userInvocable":false,"mcpServers":{}}
+{"name":"dspec-review","commandName":"dspec:dspec-review","source":"plugin","path":"<package>/skills/dspec-review/SKILL.md","enabled":true}
 ```
 
 The standalone `skill list` command omitted mounted skills on this version.
@@ -177,7 +177,7 @@ resolves this discovery gap without a model run.
 
 Discovery does not prove skill execution, write denial, or context isolation.
 The RPC inventory does not expose `include-custom-instructions` enforcement.
-This historical note does not identify the tested EGM commit or installed package
+This historical note does not identify the tested DSpec commit or installed package
 checksum. Repeat discovery against the pinned candidate before relying on it for
 that candidate.
 
@@ -203,4 +203,4 @@ can expose prior findings; fresh context is not a filesystem sandbox.
 - [CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
 - [Official SDK protocol operations](https://github.com/github/copilot-sdk/blob/main/python/copilot/generated/rpc.py)
 
-These references describe capabilities. They are not EGM runtime test evidence.
+These references describe capabilities. They are not DSpec runtime test evidence.

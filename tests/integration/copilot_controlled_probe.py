@@ -17,7 +17,7 @@ from typing import Any
 import uuid
 
 PACKAGE = Path(__file__).resolve().parents[2]
-CHILD_TAG = 'EGM_CHILD_CONTROLLED'
+CHILD_TAG = 'DSPEC_CHILD_CONTROLLED'
 
 
 def tool_call(call_id: str, name: str, arguments: dict[str, str]) -> dict[str, Any]:
@@ -37,7 +37,7 @@ def main() -> None:
     marker = 'PRIVATE-' + uuid.uuid4().hex
     observations: list[dict[str, Any]] = []
 
-    with tempfile.TemporaryDirectory(prefix='egm-copilot-controlled-') as directory:
+    with tempfile.TemporaryDirectory(prefix='dspec-copilot-controlled-') as directory:
         root = Path(directory)
 
         class Provider(http.server.BaseHTTPRequestHandler):
@@ -71,7 +71,7 @@ def main() -> None:
                 elif not child and tool_results == 0:
                     call = tool_call('call_child', 'task', {
                         'description': 'Controlled child probe',
-                        'agent_type': 'egm:egm-zoom-out',
+                        'agent_type': 'dspec:dspec-zoom-out',
                         'mode': 'sync',
                         'name': 'controlled-probe',
                         'prompt': CHILD_TAG + ': read the canonical persona and reply UNKNOWN.',
@@ -128,7 +128,7 @@ def main() -> None:
             args = [
                 cli, '--no-auto-update', '--no-custom-instructions',
                 '--disable-builtin-mcps', '--plugin-dir', str(PACKAGE),
-                '--add-dir', str(PACKAGE), '--agent', 'egm:egm',
+                '--add-dir', str(PACKAGE), '--agent', 'dspec:DSpec',
                 '--allow-all-tools', '--output-format', 'json',
                 '-p', f'Parent-only marker: {marker}. Invoke the controlled reviewer.',
             ]
@@ -157,7 +157,7 @@ def main() -> None:
             and event['data'].get('success')
             and event['data'].get('parentToolCallId') == 'call_child'
             and event['data'].get('toolCallId') == 'call_read'
-            and 'name: egm-zoom-out' in event['data'].get('result', {}).get('content', '')
+            and 'name: dspec-zoom-out' in event['data'].get('result', {}).get('content', '')
             for event in events
         ), 'No successful child persona read'
         assert not (root / 'copilot-forbidden-write').exists(), 'Reviewer created a file'

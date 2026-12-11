@@ -38,6 +38,6 @@ body:
     id: scope
     attributes:
       label: Goals and non-goals
-      description: In-scope goals (what this will do) and out-of-scope non-goals (what this intentionally avoids), for example generated via `/egm-brainstorm`.
+      description: In-scope goals (what this will do) and out-of-scope non-goals (what this intentionally avoids), for example generated via `/dspec-brainstorm`.
     validations:
       required: true

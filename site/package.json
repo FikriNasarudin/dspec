@@ -1,8 +1,8 @@
 {
-  "name": "egm-site",
+  "name": "dspec-site",
   "private": true,
   "type": "module",
-  "description": "Landing site for the Elephant-Goldfish Model, served at https://egm.dev",
+  "description": "Landing site for DSpec, served at https://fikrinasarudin.github.io/dspec",
   "license": "Apache-2.0",
   "engines": {
     "node": ">=22.23.4"

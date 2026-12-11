@@ -24,7 +24,7 @@ def test_copilot_profiles_use_canonical_read_only_reviewers(repo_root: Path) -> 
         frontmatter(repo_root / f"agents/{p}.md")["name"] for p in REVIEWERS
     }
     assert {p.stem.removesuffix(".agent") for p in profiles.glob("*.agent.md")} == (
-        expected_names | {"egm"}
+        expected_names | {"dspec"}
     )
     for persona in REVIEWERS:
         canonical = repo_root / f"agents/{persona}.md"
@@ -40,17 +40,17 @@ def test_copilot_profiles_use_canonical_read_only_reviewers(repo_root: Path) -> 
             "user-invocable",
         }
         text = profile.read_text(encoding="utf-8")
-        assert f"<EGM_ROOT>/agents/{persona}.md" in text
+        assert f"<DSPEC_ROOT>/agents/{persona}.md" in text
         assert "incomplete review" in text
         assert "Do not retrieve parent history" in text
         assert "${" not in text  # No undocumented Markdown variable expansion.
-    entry = profiles / "egm.agent.md"
+    entry = profiles / "dspec.agent.md"
     assert frontmatter(entry)["tools"] == ["read", "search", "edit", "agent"]
-    assert "<EGM_ROOT>/docs/copilot.md" in entry.read_text(encoding="utf-8")
-    assert "<EGM_ROOT>/skills/egm-brainstorm/SKILL.md" in entry.read_text(encoding="utf-8")
+    assert "<DSPEC_ROOT>/docs/copilot.md" in entry.read_text(encoding="utf-8")
+    assert "<DSPEC_ROOT>/skills/dspec-brainstorm/SKILL.md" in entry.read_text(encoding="utf-8")
     words = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
     assert (
-        f"Use the {words[len(REVIEWERS) - 1]} registered EGM reviewer profiles"
+        f"Use the {words[len(REVIEWERS) - 1]} registered DSpec reviewer profiles"
         in entry.read_text(encoding="utf-8")
     )
 
@@ -75,7 +75,7 @@ def test_copilot_prior_reports_require_explicit_stage_input(
 @pytest.fixture
 def copilot_package(repo_root: Path, tmp_path: Path) -> Path:
     """Relocate the full runtime, including paths with spaces and Unicode."""
-    package = tmp_path / "relocated EGM café"
+    package = tmp_path / "relocated DSpec café"
     package.mkdir()
     for directory in ("skills", "agents", "resources", "docs", "com.github.copilot", ".plugin"):
         shutil.copytree(repo_root / directory, package / directory)
@@ -94,7 +94,7 @@ def test_copilot_relocated_resources(repo_root: Path, copilot_package: Path) -> 
     profiles = copilot_package / "com.github.copilot/agents"
     for profile in profiles.glob("*.agent.md"):
         text = profile.read_text(encoding="utf-8")
-        for relative in re.findall(r"<EGM_ROOT>/([\w/.-]+)", text):
+        for relative in re.findall(r"<DSPEC_ROOT>/([\w/.-]+)", text):
             assert (copilot_package / relative).exists(), (profile.name, relative)
     assert not (copilot_package / "com.github.copilot/skills").exists()
 
@@ -103,8 +103,8 @@ def test_copilot_native_offline_discovery(
     copilot_package: Path, tmp_path: Path,
 ) -> None:
     """Inspect the native session loader without sending a model prompt."""
-    if os.environ.get("EGM_COPILOT_OFFLINE") != "1":
-        pytest.skip("Set EGM_COPILOT_OFFLINE=1 for native loader inspection")
+    if os.environ.get("DSPEC_COPILOT_OFFLINE") != "1":
+        pytest.skip("Set DSPEC_COPILOT_OFFLINE=1 for native loader inspection")
     executable = shutil.which("copilot")
     if executable is None:
         pytest.skip("Copilot CLI is not installed")
@@ -181,7 +181,7 @@ def test_copilot_native_offline_discovery(
                 params = {"sessionId": session["sessionId"]}
                 agents = rpc("session.agent.list", params)["agents"]
                 profiles = copilot_package / "com.github.copilot/agents"
-                expected = {f"egm:{frontmatter(p)['name']}": p
+                expected = {f"dspec:{frontmatter(p)['name']}": p
                             for p in profiles.glob("*.agent.md")}
                 loaded = {a["id"]: a for a in agents if a["source"] == "plugin"}
                 assert set(loaded) == set(expected)
@@ -196,7 +196,7 @@ def test_copilot_native_offline_discovery(
                 skills = rpc("session.skills.list", params)["skills"]
                 loaded_skills = {s["commandName"]: s for s in skills
                                  if s["source"] == "plugin"}
-                expected_skills = {f"egm:{frontmatter(p)['name']}": p
+                expected_skills = {f"dspec:{frontmatter(p)['name']}": p
                                    for p in (copilot_package / "skills").glob("*/SKILL.md")}
                 assert set(loaded_skills) == set(expected_skills)
                 for name, path in expected_skills.items():

@@ -19,7 +19,7 @@ const executePost = new AsyncFunction(
 )
 
 function createHarness(overrides = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'egm-post-test-'))
+  const dir = mkdtempSync(join(tmpdir(), 'dspec-post-test-'))
   const planPath = join(dir, 'review-plan.json')
   const state = {
     reviews: overrides.existingReviews ? [...overrides.existingReviews] : [],
@@ -92,7 +92,7 @@ function createHarness(overrides = {}) {
     },
   }
 
-  state.run = async (plan, allowedTeam = 'egm-maintainers') => {
+  state.run = async (plan, allowedTeam = 'dspec-maintainers') => {
     writeFileSync(planPath, JSON.stringify(plan), 'utf8')
     const prevPlan = process.env.PLAN_PATH
     const prevTeam = process.env.ALLOWED_TEAM
@@ -103,7 +103,7 @@ function createHarness(overrides = {}) {
     try {
       await executePost(
         github,
-        { repo: { owner: 'google', repo: 'elephant-goldfish-model' } },
+        { repo: { owner: 'google', repo: 'dspec-model' } },
         core,
         require,
         getOctokit,
@@ -130,10 +130,10 @@ test('clean_handoff posts review, adds triage: passed, and degrades gracefully o
     head_sha: 'abc12345',
     add_labels: ['triage: passed', 'unauthorized-label'],
     remove_labels: [],
-    team_reviewers: ['egm-maintainers', 'unauthorized-team'],
+    team_reviewers: ['dspec-maintainers', 'unauthorized-team'],
     review_payload: {
       commit_id: 'abc12345',
-      body: '<!-- egm-triage-review:sha=abc12345 -->\nClean pass.',
+      body: '<!-- dspec-triage-review:sha=abc12345 -->\nClean pass.',
       comments: [],
     },
   })
@@ -141,7 +141,7 @@ test('clean_handoff posts review, adds triage: passed, and degrades gracefully o
   assert.equal(state.reviews.length, 1)
   assert.deepEqual([...state.labels], ['triage: passed'])
   assert.equal(state.warnings.length, 1)
-  assert.match(state.warnings[0], /EGM_TRIAGE_BOT_TOKEN/)
+  assert.match(state.warnings[0], /DSPEC_TRIAGE_BOT_TOKEN/)
 })
 
 test('post_findings retries 422 inline anchors with indented plain code blocks and removes stale label', async () => {
@@ -158,7 +158,7 @@ test('post_findings retries 422 inline anchors with indented plain code blocks a
     team_reviewers: [],
     review_payload: {
       commit_id: 'abc12345',
-      body: '<!-- egm-triage-review:sha=abc12345 -->',
+      body: '<!-- dspec-triage-review:sha=abc12345 -->',
       comments: [
         {
           path: 'scripts/check.py',
@@ -185,14 +185,14 @@ test('stale head_sha or closed PR skips all mutations', async () => {
     head_sha: 'abc12345',
     add_labels: ['triage: passed'],
     remove_labels: [],
-    team_reviewers: ['egm-maintainers'],
+    team_reviewers: ['dspec-maintainers'],
     review_payload: { body: 'Clean' },
   })
   assert.equal(stale.reviews.length, 0)
   assert.equal(stale.labels.size, 0)
 })
 
-test('expired EGM_TRIAGE_BOT_TOKEN (HTTP 401) falls back to GITHUB_TOKEN via getOctokit', async () => {
+test('expired DSPEC_TRIAGE_BOT_TOKEN (HTTP 401) falls back to GITHUB_TOKEN via getOctokit', async () => {
   const state = createHarness({ rejectPrimary401: true })
   await state.run({
     action: 'clean_handoff',
@@ -200,10 +200,10 @@ test('expired EGM_TRIAGE_BOT_TOKEN (HTTP 401) falls back to GITHUB_TOKEN via get
     head_sha: 'abc12345',
     add_labels: ['triage: passed'],
     remove_labels: [],
-    team_reviewers: ['egm-maintainers'],
+    team_reviewers: ['dspec-maintainers'],
     review_payload: {
       commit_id: 'abc12345',
-      body: '<!-- egm-triage-review:sha=abc12345 -->\nClean pass.',
+      body: '<!-- dspec-triage-review:sha=abc12345 -->\nClean pass.',
       comments: [],
     },
   })
@@ -216,7 +216,7 @@ test('expired EGM_TRIAGE_BOT_TOKEN (HTTP 401) falls back to GITHUB_TOKEN via get
 
 test('concurrent trigger race skips duplicate review when SHA marker already exists', async () => {
   const state = createHarness({
-    existingReviews: [{ body: '<!-- egm-triage-review:sha=abc12345 -->\nClean pass.' }],
+    existingReviews: [{ body: '<!-- dspec-triage-review:sha=abc12345 -->\nClean pass.' }],
   })
   await state.run({
     action: 'clean_handoff',
@@ -225,10 +225,10 @@ test('concurrent trigger race skips duplicate review when SHA marker already exi
     force_manual: false,
     add_labels: ['triage: passed'],
     remove_labels: [],
-    team_reviewers: ['egm-maintainers'],
+    team_reviewers: ['dspec-maintainers'],
     review_payload: {
       commit_id: 'abc12345',
-      body: '<!-- egm-triage-review:sha=abc12345 -->\nClean pass.',
+      body: '<!-- dspec-triage-review:sha=abc12345 -->\nClean pass.',
       comments: [],
     },
   })

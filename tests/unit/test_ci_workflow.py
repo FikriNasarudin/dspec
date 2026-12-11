@@ -57,7 +57,7 @@ def test_release_publishes_provenance_bundle() -> None:
                 if step.get("uses", "").startswith("actions/upload-artifact"))
   assert "release/*.intoto.jsonl" in upload["with"]["path"]
   create = release["jobs"]["draft"]["steps"][-1]["run"]
-  assert '"egm-$RELEASE_TAG.intoto.jsonl"' in create
+  assert '"dspec-$RELEASE_TAG.intoto.jsonl"' in create
 
 
 def test_release_drafts_only_when_a_tag_is_selected() -> None:

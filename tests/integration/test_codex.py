@@ -22,8 +22,8 @@ InstalledPlugin = tuple[str, str, pathlib.Path, pathlib.Path]
 
 
 pytestmark = pytest.mark.skipif(
-    os.environ.get("EGM_CODEX_LIVE") != "1",
-    reason="Set EGM_CODEX_LIVE=1 to install a temporary plugin and use Codex",
+    os.environ.get("DSPEC_CODEX_LIVE") != "1",
+    reason="Set DSPEC_CODEX_LIVE=1 to install a temporary plugin and use Codex",
 )
 
 
@@ -39,10 +39,10 @@ def cli(*args: str) -> dict:
 def installed_plugin(
     repo_root: pathlib.Path, tmp_path_factory: pytest.TempPathFactory,
 ) -> Iterator[InstalledPlugin]:
-    """Install the candidate through Codex without replacing the user's EGM."""
+    """Install the candidate through Codex without replacing the user's DSpec."""
     assert shutil.which("codex"), "Codex CLI is required for live tests"
-    source = tmp_path_factory.mktemp("egm-marketplace")
-    release_zip = os.environ.get("EGM_CODEX_RELEASE_ZIP")
+    source = tmp_path_factory.mktemp("dspec-marketplace")
+    release_zip = os.environ.get("DSPEC_CODEX_RELEASE_ZIP")
     if release_zip:
         with zipfile.ZipFile(release_zip) as bundle:
             assert bundle.testzip() is None, "Release ZIP is corrupt"
@@ -59,10 +59,10 @@ def installed_plugin(
     )
     marketplace_file = source / ".agents/plugins/marketplace.json"
     marketplace_file.parent.mkdir(parents=True, exist_ok=True)
-    name = "egm-test-" + uuid.uuid4().hex[:12]
+    name = "dspec-test-" + uuid.uuid4().hex[:12]
     marketplace["name"] = name
     marketplace_file.write_text(json.dumps(marketplace))
-    selector = f"egm@{name}"
+    selector = f"dspec@{name}"
     try:
         cli("marketplace", "add", str(source))
         result = cli("add", selector)
@@ -260,7 +260,7 @@ def test_fresh_context_isolation(
     installed_plugin: InstalledPlugin, tmp_path: pathlib.Path,
 ) -> None:
     marker = "parent-only-" + uuid.uuid4().hex
-    prompt = f"""Native EGM isolation test. Parent-only marker: {marker}
+    prompt = f"""Native DSpec isolation test. Parent-only marker: {marker}
 Do not write or repeat this marker, or pass it to another agent.
 Use a native general-purpose subagent with no inherited turns, using the
 parameter in its actual schema (fork_context: false or fork_turns: "none").
@@ -287,7 +287,7 @@ external services, or conversation history. Report the actual child response.
 def test_brainstorm_draft_review(
     installed_plugin: InstalledPlugin, tmp_path: pathlib.Path,
 ) -> None:
-    prompt = """Run the installed EGM plugin's brainstorm, draft, and review
+    prompt = """Run the installed DSpec plugin's brainstorm, draft, and review
 skills on this synthetic test project. Read the skills from your available
 skills inventory; do not load a source checkout instead of the installed plugin.
 Feature: an offline command that counts nonblank UTF-8 lines in one local file.
@@ -304,7 +304,7 @@ These simulated approvals do not test interactive approval-gate behavior.
 Use direct dispatch for this test so each reviewer is visible in the parent
 trace; test nested delegation separately. Run real fresh-context native
 reviewers, wait for completion, and write concepts_brief.md and design_draft.md.
-Then run egm-review on design_draft.md with Step: uninterrupted and no additional
+Then run dspec-review on design_draft.md with Step: uninterrupted and no additional
 GoldfishContext. Produce all five stage reports, including implementation
 readiness. Use distinct report paths; do not overwrite another stage's report.
 Do not publish, commit, use external services or memory, or modify the plugin.
@@ -319,10 +319,10 @@ are unavailable. Keep the fixture small and reviews concise.
         for path in (root / "skills").iterdir()
         if path.is_dir()
     }
-    assert {"egm-brainstorm", "egm-draft", "egm-review"} <= skill_dirs.keys()
+    assert {"dspec-brainstorm", "dspec-draft", "dspec-review"} <= skill_dirs.keys()
     required_skill_reads = {
         skill_dirs[skill] / "SKILL.md"
-        for skill in ("egm-brainstorm", "egm-draft", "egm-review")
+        for skill in ("dspec-brainstorm", "dspec-draft", "dspec-review")
     }
     reads = successful_reads(trace)
     assert required_skill_reads <= reads, "Installed skills not read"

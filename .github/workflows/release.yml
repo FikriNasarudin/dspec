@@ -86,7 +86,7 @@ jobs:
         env:
           BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
           RELEASE_TAG: ${{ steps.source.outputs.tag }}
-        run: cp "$BUNDLE_PATH" "release/egm-$RELEASE_TAG.intoto.jsonl"
+        run: cp "$BUNDLE_PATH" "release/dspec-$RELEASE_TAG.intoto.jsonl"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.source.outputs.tag != ''
         with:
@@ -124,10 +124,10 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]] &&
              ! gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" --silent; then
             tag_object=$(gh api "repos/$GH_REPO/git/tags" \
-              -f tag="$RELEASE_TAG" -f message="EGM $RELEASE_TAG" \
+              -f tag="$RELEASE_TAG" -f message="DSpec $RELEASE_TAG" \
               -f object="$SOURCE_COMMIT" -f type=commit --jq .sha)
             gh api "repos/$GH_REPO/git/refs" \
               -f ref="refs/tags/$RELEASE_TAG" -f sha="$tag_object" --silent
           fi
           test "$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)" = "$SOURCE_COMMIT"
-          gh release create "$RELEASE_TAG" --verify-tag --draft --title "EGM $RELEASE_TAG" --notes-file RELEASE_NOTES.md ./*.zip SHA256SUMS "egm-$RELEASE_TAG.intoto.jsonl"
+          gh release create "$RELEASE_TAG" --verify-tag --draft --title "DSpec $RELEASE_TAG" --notes-file RELEASE_NOTES.md ./*.zip SHA256SUMS "dspec-$RELEASE_TAG.intoto.jsonl"

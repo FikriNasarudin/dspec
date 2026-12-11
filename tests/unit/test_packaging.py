@@ -1,5 +1,6 @@
 # Copyright 2026 Google LLC.
 # SPDX-License-Identifier: Apache-2.0
+# DSpec modification: assert inclusion and validation of the expanded skill set.
 
 """Exercise distributable contents, unsafe paths, and reproducible output."""
 
@@ -52,9 +53,13 @@ def test_runtime_bundle_is_complete_and_reproducible(
   with zipfile.ZipFile(archive) as bundle:
     assert bundle.testzip() is None
     names = set(bundle.namelist())
-    assert len([p for p in names if p.endswith("/SKILL.md")]) == (9 if target == "openai" else 8)
-    assert "skills/egm-lite/SKILL.md" in names
-    assert ("skills/egm-in-chat/SKILL.md" in names) == (target == "openai")
+    assert len([p for p in names if p.endswith("/SKILL.md")]) == (12 if target == "openai" else 11)
+    assert "skills/dspec-lite/SKILL.md" in names
+    assert "skills/dspec-implement/SKILL.md" in names
+    assert "skills/dspec-testing/SKILL.md" in names
+    assert "skills/dspec-api-docs/SKILL.md" in names
+    assert "resources/multi_repo_workflow.md" in names
+    assert ("skills/dspec-in-chat/SKILL.md" in names) == (target == "openai")
     for skill in source.glob("skills/*/SKILL.md"):
       prefix = skill.parent.relative_to(source)
       metadata = yaml.safe_load(bundle.read((prefix / "agents/openai.yaml").as_posix()))
@@ -67,8 +72,8 @@ def test_runtime_bundle_is_complete_and_reproducible(
         data = bundle.read((prefix / icon).as_posix())
         assert data == (skill.parent / icon).read_bytes()
         assert ElementTree.fromstring(data).tag == "{http://www.w3.org/2000/svg}svg"
-    assert "skills/egm-bootstrap/references/worker-return.schema.json" in names
-    assert "skills/egm-bootstrap/references/templates.md" in names
+    assert "skills/dspec-bootstrap/references/worker-return.schema.json" in names
+    assert "skills/dspec-bootstrap/references/templates.md" in names
     assert "resources/document_standards/feature-spec-standard.md" in names
     assert "agents/design_critic.md" in names
     assert "docs/codex.md" in names
@@ -113,7 +118,7 @@ def test_runtime_bundle_is_complete_and_reproducible(
     ("review_loop", "#e86e00", "#ff8d41"),
 ])
 def test_skill_icon_and_host_palette_match(skill: str, base: str, facet: str) -> None:
-  root = ROOT / "skills" / f"egm-{skill.replace('_', '-')}"
+  root = ROOT / "skills" / f"dspec-{skill.replace('_', '-')}"
   metadata = yaml.safe_load((root / "agents/openai.yaml").read_text())["interface"]
   assert metadata["brand_color"].lower() == base
   for field in ("icon_small", "icon_large"):
@@ -143,7 +148,7 @@ def test_bundles_readme_images(source: Path, tmp_path: Path, target: str) -> Non
     assert "docs/assets/private.txt" not in bundle.namelist()
 
 
-@pytest.mark.parametrize("directory", [False, True, "openai", "openai/skills/egm-in-chat/SKILL.md"])
+@pytest.mark.parametrize("directory", [False, True, "openai", "openai/skills/dspec-in-chat/SKILL.md"])
 def test_rejects_symlinked_runtime_paths(
     source: Path, tmp_path: Path, directory: bool,
 ) -> None:
@@ -157,7 +162,7 @@ def test_rejects_symlinked_runtime_paths(
 
 
 def test_rejects_openai_skill_destination_collision(source: Path, tmp_path: Path) -> None:
-  duplicate = source / "skills/egm-in-chat/SKILL.md"
+  duplicate = source / "skills/dspec-in-chat/SKILL.md"
   duplicate.parent.mkdir()
   duplicate.write_text("# Conflicting shared skill", encoding="utf-8")
   output = tmp_path / "output"
@@ -167,9 +172,9 @@ def test_rejects_openai_skill_destination_collision(source: Path, tmp_path: Path
 
 
 @pytest.mark.parametrize("missing", [
-    "openai/skills/egm-in-chat/SKILL.md",
-    "openai/skills/egm-in-chat/agents/openai.yaml",
-    "openai/skills/egm-in-chat/assets/icon.svg",
+    "openai/skills/dspec-in-chat/SKILL.md",
+    "openai/skills/dspec-in-chat/agents/openai.yaml",
+    "openai/skills/dspec-in-chat/assets/icon.svg",
 ])
 def test_incomplete_openai_skill_fails_before_output(
     source: Path, tmp_path: Path, missing: str,
@@ -428,19 +433,23 @@ def test_refuses_unbundled_services(source: Path, tmp_path: Path, field: str) ->
 @pytest.mark.parametrize("target", ["claude", "openai"])
 @pytest.mark.parametrize("missing", [
     "skills",
-    "skills/egm-bootstrap/SKILL.md",
-    "skills/egm-brainstorm/SKILL.md",
-    "skills/egm-draft/SKILL.md",
-    "skills/egm-drift-report/SKILL.md",
-    "skills/egm-lite/SKILL.md",
-    "skills/egm-resolve/SKILL.md",
-    "skills/egm-review/SKILL.md",
-    "skills/egm-review-loop/SKILL.md",
-    "skills/egm-review/agents/openai.yaml",
-    "skills/egm-review/assets/icon.svg",
-    "skills/egm-bootstrap/references/worker-return.schema.json",
-    "skills/egm-bootstrap/references/templates.md",
-    "skills/egm-draft/references/design_doc.md",
+    "skills/dspec-bootstrap/SKILL.md",
+    "skills/dspec-brainstorm/SKILL.md",
+    "skills/dspec-draft/SKILL.md",
+    "skills/dspec-implement/SKILL.md",
+    "skills/dspec-testing/SKILL.md",
+    "skills/dspec-api-docs/SKILL.md",
+    "skills/dspec-drift-report/SKILL.md",
+    "skills/dspec-lite/SKILL.md",
+    "skills/dspec-resolve/SKILL.md",
+    "skills/dspec-review/SKILL.md",
+    "skills/dspec-review-loop/SKILL.md",
+    "skills/dspec-review/agents/openai.yaml",
+    "skills/dspec-review/assets/icon.svg",
+    "skills/dspec-bootstrap/references/worker-return.schema.json",
+    "skills/dspec-bootstrap/references/templates.md",
+    "skills/dspec-draft/references/design_doc.md",
+    "resources/multi_repo_workflow.md",
     "agents/design_critic.md",
     "resources/execution_instructions.md",
     "resources/document_standards/zoom-out-standard.md",
@@ -468,7 +477,7 @@ def test_rejects_dangling_output_symlinks(
   output = tmp_path / "output"
   output.mkdir()
   outside = tmp_path / "outside"
-  link = output / f"egm-{target}{suffix}"
+  link = output / f"dspec-{target}{suffix}"
   link.symlink_to(outside, target_is_directory=not suffix)
   with pytest.raises(ValueError, match="already exists"):
     build(source, target, output)
@@ -484,7 +493,7 @@ def test_archive_claimed_after_preflight_is_not_overwritten(
     target: str, claim: str,
 ) -> None:
   output = tmp_path / "output"
-  archive = output / f"egm-{target}.zip"
+  archive = output / f"dspec-{target}.zip"
   outside = tmp_path / "outside.zip"
   if claim == "symlink":
     outside.write_bytes(b"outside file must not change")
@@ -500,7 +509,7 @@ def test_archive_claimed_after_preflight_is_not_overwritten(
   monkeypatch.setattr(zipfile, "ZipFile", claim_archive)
   with pytest.raises(FileExistsError):
     build(source, target, output)
-  assert not (output / f"egm-{target}").exists()
+  assert not (output / f"dspec-{target}").exists()
   if claim != "file":
     assert archive.is_symlink()
     if claim == "symlink":
@@ -509,7 +518,7 @@ def test_archive_claimed_after_preflight_is_not_overwritten(
       assert not outside.exists()
   else:
     assert archive.read_bytes() == b"another build owns this file"
-  assert not list(output.glob(".egm-*"))
+  assert not list(output.glob(".dspec-*"))
 
 
 @pytest.mark.parametrize("target", ["claude", "openai"])

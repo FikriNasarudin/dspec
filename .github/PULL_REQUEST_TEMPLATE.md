@@ -34,12 +34,12 @@ The labels are needed to merge. You can open Stage 2 early as a draft stacked on
 
 <!-- List relevant checks, commands or evidence links, and results.
 Call out failures and meaningful checks not run, with the reason.
-For Stage 1, record the design reviewed, egm-review and egm-resolve results,
+For Stage 1, record the design reviewed, dspec-review and dspec-resolve results,
 findings addressed, accepted risks, and checks still open.
 For harness support, record host/version, installation, and evidence for
-egm-brainstorm, egm-draft, and egm-review.
+dspec-brainstorm, dspec-draft, and dspec-review.
 -->
 
 ## Human Accountability Affirmation
 
-- [ ] I am a human contributor. I personally reviewed this change and can explain every line. [AI and automated contribution policy](https://github.com/google/elephant-goldfish-model/blob/main/AI_POLICY.md#operational-rules)
+- [ ] I am a human contributor. I personally reviewed this change and can explain every line. [AI and automated contribution policy](https://github.com/FikriNasarudin/dspec/blob/main/AI_POLICY.md#operational-rules)

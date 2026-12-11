@@ -72,11 +72,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REPO: ${{ github.repository }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          MAINTAINERS_TEAM: ${{ vars.EGM_MAINTAINERS_TEAM || 'egm-maintainers' }}
+          MAINTAINERS_TEAM: ${{ vars.DSPEC_MAINTAINERS_TEAM || 'dspec-maintainers' }}
           PR_NUMBER: ${{ github.event.inputs.pr_number || github.event.pull_request.number || '' }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
-          REVIEW_MODEL: ${{ vars.EGM_REVIEW_MODEL || 'gemini-4-argon' }}
-          FALLBACK_MODELS: ${{ vars.EGM_FALLBACK_MODELS || 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite' }}
+          REVIEW_MODEL: ${{ vars.DSPEC_REVIEW_MODEL || 'gemini-4-argon' }}
+          FALLBACK_MODELS: ${{ vars.DSPEC_FALLBACK_MODELS || 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite' }}
           FORCE_MANUAL: ${{ github.event_name == 'workflow_dispatch' && inputs.force_manual || 'false' }}
           PLAN_OUT: ${{ runner.temp }}/review-plan.json
         run: |
@@ -129,10 +129,10 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PLAN_PATH: ${{ runner.temp }}/plan/review-plan.json
-          ALLOWED_TEAM: ${{ vars.EGM_MAINTAINERS_TEAM || 'egm-maintainers' }}
+          ALLOWED_TEAM: ${{ vars.DSPEC_MAINTAINERS_TEAM || 'dspec-maintainers' }}
           FALLBACK_TOKEN: ${{ github.token }}
         with:
-          github-token: ${{ secrets.EGM_TRIAGE_BOT_TOKEN || github.token }}
+          github-token: ${{ secrets.DSPEC_TRIAGE_BOT_TOKEN || github.token }}
           script: |
             const fs = require("node:fs");
             const plan = JSON.parse(fs.readFileSync(process.env.PLAN_PATH, "utf8"));
@@ -159,7 +159,7 @@ jobs:
             } catch (error) {
               if (error.status === 401 && process.env.FALLBACK_TOKEN && typeof getOctokit === "function") {
                 core.warning(
-                  "EGM_TRIAGE_BOT_TOKEN returned HTTP 401 (expired or revoked); falling back to GITHUB_TOKEN."
+                  "DSPEC_TRIAGE_BOT_TOKEN returned HTTP 401 (expired or revoked); falling back to GITHUB_TOKEN."
                 );
                 client = getOctokit(process.env.FALLBACK_TOKEN);
                 ({ data: pr } = await client.rest.pulls.get({
@@ -183,7 +183,7 @@ jobs:
               const existingReviews = typeof client.paginate === "function"
                 ? await client.paginate(client.rest.pulls.listReviews, { owner, repo, pull_number: prNumber, per_page: 100 })
                 : (await client.rest.pulls.listReviews({ owner, repo, pull_number: prNumber, per_page: 100 })).data;
-              const shaMarkerRe = new RegExp(`<!--\\s*(?:egm-triage-review|egm-triage-bot):sha=${plan.head_sha}\\s*-->`);
+              const shaMarkerRe = new RegExp(`<!--\\s*(?:dspec-triage-review|dspec-triage-bot):sha=${plan.head_sha}\\s*-->`);
               if (existingReviews.some(r => shaMarkerRe.test(String(r.body || "")))) {
                 core.info(`Skipping duplicate post for ${plan.head_sha}: SHA review marker already present.`);
                 return;
@@ -251,7 +251,7 @@ jobs:
               });
             }
 
-            const allowedTeams = new Set([process.env.ALLOWED_TEAM || "egm-maintainers"].filter(Boolean));
+            const allowedTeams = new Set([process.env.ALLOWED_TEAM || "dspec-maintainers"].filter(Boolean));
             const teamReviewers = (plan.team_reviewers || []).filter(team => allowedTeams.has(team));
             if (teamReviewers.length > 0) {
               try {
@@ -264,7 +264,7 @@ jobs:
               } catch (error) {
                 core.warning(
                   `Could not request team reviewers (${teamReviewers.join(", ")}): ${error.message}. ` +
-                  "Configure or rotate secrets.EGM_TRIAGE_BOT_TOKEN with Pull requests: Read/Write to enable team review delegation."
+                  "Configure or rotate secrets.DSPEC_TRIAGE_BOT_TOKEN with Pull requests: Read/Write to enable team review delegation."
                 );
               }
             }

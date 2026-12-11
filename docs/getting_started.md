@@ -1,8 +1,10 @@
-# EGM Setup & Workflow Guide
+# DSpec Setup & Workflow Guide
+
+<!-- DSpec workflow extension; upstream Apache-2.0 licensing is retained. -->
 
 ## Background
 
-The **Elephant-Goldfish Model (EGM)** is an implementation of Spec-Driven
+The **DSpec (DSpec)** is an implementation of Spec-Driven
 Development (SDD) based on Dave Rensin's foundational article
 [Elephants, Goldfish, and the New Golden Age of Software Engineering](https://medium.com/@drensin/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874).
 
@@ -11,33 +13,33 @@ tools. Going through the conversational sequence once or twice, especially if
 you are unfamiliar with LLMs, will expose you to LLM quirks and develop your
 intuition for using them.
 
-If you do nothing else with EGM, do that a few times to see if you're getting
+If you do nothing else with DSpec, do that a few times to see if you're getting
 better responses out of the LLMs than you were before. Other than your time,
 it's free, you don't have to install anything, and the instructions are labeled
 1 to N.
 
 If you like what that's doing for you, you'll start to notice some things. You
 won't like copy-pasting your prompts all the time. You'll see some repetition
-and wish the LLM could just do steps 1 to X on its own. The EGM framework is a
+and wish the LLM could just do steps 1 to X on its own. The DSpec framework is a
 result of that. A bunch of people that practiced it for a while noticed some
 emerging patterns and tried to make it easier to get started with fewer steps.
 
 ## Runtime Setup
 
-The EGM skills and personas are packaged as a plugin for **Antigravity**, **Claude Code**, **Claude Cowork**, **OpenAI Codex**, and **ChatGPT Work** (see [Harnesses](harnesses.md) for installation instructions).
+The DSpec skills and personas are packaged as a plugin for **Antigravity**, **Claude Code**, **Claude Cowork**, **OpenAI Codex**, and **ChatGPT Work** (see [Harnesses](harnesses.md) for installation instructions).
 
 1.  **Skills**: The skills in `skills/` can be installed via the plugin/extension
     manifest. This guide shows their commands without a prefix (e.g.
-    `/egm-brainstorm`, `/egm-draft`, `/egm-review`); see
+    `/dspec-brainstorm`, `/dspec-draft`, `/dspec-review`); see
     [Try your first design](../README.md#try-your-first-design) for how to
     invoke them in Antigravity (agy CLI), Claude Code, and Codex, such as the
-    `/egm:` prefix.
+    `/dspec:` prefix.
 2.  **Personas**: The prompts in `agents/` define isolated system instructions
     for subagents.
 
 ## Main Workflow
 
-While EGM has a "main workflow", this process is not a prescription. The skills
+While DSpec has a "main workflow", this process is not a prescription. The skills
 are designed to be fluid. You can and should reach for them out of order if that
 suits your needs.
 
@@ -56,16 +58,18 @@ Use whichever skill serves your immediate bottleneck.
 
 The "core" workflow looks like:
 
-1.  **`/egm-brainstorm`**: Start an upstream ideation session. This command
+1.  **`/dspec-brainstorm`**: Start an upstream ideation session. This command
     prompts the developer to clarify the concept, then spawns a multi-lens Goldfish
     swarm to stress-test the concept and generate a structured `concepts_brief.md`
     artifact.
 
-2.  **`/egm-draft`**: Drafts a design doc. This command turns a concept brief or
-    initial idea into a formal markdown design doc under `docs/designs/`, section
-    by section.
+2.  **`/dspec-draft`**: Turns a concept brief or initial idea into a dated design
+    at `docs/dspec/designs/YYYY-MM-DD-<spec-name>-design/index.md`. The design
+    names affected repositories and contains dependency-aware vertical slices
+    plus a dedicated testing plan. If no repository is named in the request or
+    design, workflows use the current repository only.
 
-3.  **`/egm-review`**: Reviews a design with **Goldfish**. Performs a
+3.  **`/dspec-review`**: Reviews a design with **Goldfish**. Performs a
     multi-stage review of a design doc in a fresh, zero-context session to
     validate its completeness, clarity, self-containment, and readiness.
 
@@ -74,26 +78,35 @@ The "core" workflow looks like:
     reviewer subagents, which takes time and tokens; see
     [What does a review cost, and how long does it take?](faq.md#q-what-does-a-review-cost-and-how-long-does-it-take).
 
-4.  **Human Review**: Send a Pull Request with your design to another human. EGM
+4.  **Human Review**: Send a Pull Request with your design to another human. DSpec
     does not replace human oversight, but encourages it. Human reviews are
     essential for ensuring long-term product consistency and prioritization.
 
-5.  **Implement**: Tell AI to build to the plan. The instructions on how to
-    implement it should be in your design doc. If the LLM makes a minor mistake,
-    feel free to fix it yourself, or ask the LLM to make point fixes. If it is
-    wildly off, update the design doc and try again.
+5.  **`/dspec-implement`**: After review passes, the design status becomes
+    `approve`. Implement independent vertical slices with red-green-refactor
+    TDD. After every slice and integration check finishes, status becomes
+    `implement`.
 
     > NOTE: Every team is going to have different skills that are relevant to
-    > their implementation phase. Readability and style guides, profiling tools,
-    > testing strategies, etc. EGM is not opinionated here. Add your skills to
-    > your implementation plan!
+    > their implementation phase. Put project-specific commands and acceptance
+    > checks in the design's slice and testing plans.
+
+6.  **`/dspec-testing`**: Run the planned verification in an isolated test
+    environment. The skill records expected/observed results and evidence for
+    every check under `docs/dspec/testing/YYYY-MM-DD-<spec-name>-testing/index.md`.
+    The status becomes `tested` when the planned run is complete; failures and
+    gaps remain visible in the report.
+
+7.  **`/dspec-api-docs`**: Create structured API documentation from code and
+    contracts under `docs/dspec/apis/`.
 
 ## What to Run Next
 
 When you return to a project, use the artifacts below to find the step to
 continue. Check the working directory, your configured
 [artifact directory](harnesses.md#artifact-directory), and `scratch/`.
-Designs live in `docs/designs/`.
+New designs live in `docs/dspec/designs/`; legacy designs in `docs/designs/`
+remain valid review targets.
 
 A file shows that a step started, not that it finished. Match reports to the
 design you mean; they may be partial or left over from another run. These are
@@ -101,13 +114,14 @@ starting points, not a required sequence.
 
 | Artifact (written by) | Next step |
 | :------------------- | :-------- |
-| No artifacts or design yet | `/egm-brainstorm` for a new idea, or `/egm-bootstrap` to document existing code |
-| `concepts_brief.md` (`/egm-brainstorm`) | Review the brief, then use `/egm-draft`. It can also start from notes or `discussion_summary.md` |
-| `design_draft.md` (`/egm-draft`) | Continue the draft until it is ready to save as `docs/designs/<feature>.md` |
-| `docs/designs/<feature>.md` | Use `/egm-review docs/designs/<feature>.md` when the design is ready for review |
-| `zoom_out_report.md`, `comprehension_report.md`, `critic_report.md`, `intermediate_zoom_out_report.md`, `implementation_readiness_report.md`, or `consolidated_review_report.md` (`/egm-review`) | Check where the review stopped. Continue its pending step, or use `/egm-resolve` on findings from a completed review |
-| `goldfish_review_report.md` (from `/egm-review` or `/egm-resolve`) without `Status: resolved` | Return to the pending resolution step, or use `/egm-resolve` on the report |
-| `goldfish_review_report.md` with `Status: resolved` | Confirm the target and that the full review finished. `/egm-review` can resolve findings before later stages run. Send the design for human review, then implement after approval |
+| No artifacts or design yet | `/dspec-brainstorm` for a new idea, or `/dspec-bootstrap` to document existing code |
+| `concepts_brief.md` (`/dspec-brainstorm`) | Review the brief, then use `/dspec-draft`. It can also start from notes or `discussion_summary.md` |
+| `design_draft.md` (`/dspec-draft`) | Continue drafting until ready to save as `docs/dspec/designs/<date>-<spec>-design/index.md` |
+| `docs/dspec/designs/<date>-<spec>-design/index.md` | Use `/dspec-review` on the design and its declared affected repositories |
+| Reports under `docs/dspec/temp/` | Continue the pending review or resolve findings; temporary reports are removed after resolution |
+| Design status `approve` | Use `/dspec-implement` to execute vertical slices with TDD |
+| Design status `implement` | Use `/dspec-testing` to run planned verification and collect evidence |
+| Design status `tested` | Review the linked report for results, failures, and coverage gaps |
 
 Before implementing, confirm which design is in scope, that no review or
 resolution step is pending, and that a human approved the design. A saved
@@ -126,17 +140,17 @@ the application's read permissions. A Goldfish review requires fresh-context
 subagents; without them, stop and use a supported application.
 
 For a usage question the guides do not answer, use
-[Discussions Q&A](https://github.com/google/elephant-goldfish-model/discussions/categories/q-a).
-For a failure, [open an issue](https://github.com/google/elephant-goldfish-model/issues/new?template=bug_report.yml)
-with the application version, EGM version or commit, command, and error.
+[Discussions Q&A](https://github.com/FikriNasarudin/dspec/discussions/categories/q-a).
+For a failure, [open an issue](https://github.com/FikriNasarudin/dspec/issues/new?template=bug_report.yml)
+with the application version, DSpec version or commit, command, and error.
 Remove secrets and private project content from any logs.
 
 ## Drift Detection
 
 To ensure that your design specifications and active codebase remain
-synchronized over time, EGM provides a drift detection skill:
+synchronized over time, DSpec provides a drift detection skill:
 
-*   **`/egm-drift-report`**: Scan your design directory and referenced code for
+*   **`/dspec-drift-report`**: Scan your design directory and referenced code for
     drift. Any detected divergence should be reconciled. Either update the doc,
     or the code. Human picks which.
 
@@ -147,7 +161,7 @@ rotation, incorporating this as a weekly ritual is useful.
 
 ### Structure
 
-We recommend EGM project directories look something like this:
+We recommend DSpec project directories look something like this:
 
 ```text
 path/to/project
@@ -156,14 +170,14 @@ path/to/project
 │       └── <project>_elephant # Custom skill to load project context.
 │           └── SKILL.md
 └── docs/
-    └── designs/               # EGM design directory
+    └── designs/               # DSpec design directory
         ├── SITEMAP.md         # An index of design artifacts
         └── FEATURE.md         # A detailed design specification
 ```
 
 ### Bootstrapping
 
-`/egm-bootstrap <path/to/project>` automatically generates, formats, and
+`/dspec-bootstrap <path/to/project>` automatically generates, formats, and
 performs a first-pass verification of READMEs across a directory tree to
 establish codebase context. Humans should still review this output. It does this
 using a bottom-up, recursive summarization process:
@@ -178,7 +192,7 @@ using a bottom-up, recursive summarization process:
     high-level map of the system's architecture.
 
 The structured context hierarchy lets Elephants navigate codebases more easily.
-EGM prefers humans having control of these outputs, which is why this skill
+DSpec prefers humans having control of these outputs, which is why this skill
 exists. If all of your design artifacts already reference all the code, READMEs
 may be unnecessary.
 

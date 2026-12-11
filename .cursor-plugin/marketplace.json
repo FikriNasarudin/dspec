@@ -1,11 +1,11 @@
 {
-  "name": "egm",
+  "name": "dspec",
   "owner": {
-    "name": "Google"
+    "name": "DSpec"
   },
   "plugins": [
     {
-      "name": "egm",
+      "name": "dspec",
       "source": "./",
       "description": "Develop ideas with context and review documents with fresh eyes."
     }

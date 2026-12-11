@@ -11,17 +11,17 @@ must not be treated as verified Goldfish isolation environments.
 ## Invocation and resources
 
 ```sh
-claude plugin marketplace add google/elephant-goldfish-model
-claude plugin install egm@egm
+claude plugin marketplace add FikriNasarudin/dspec
+claude plugin install dspec@dspec
 ```
 
-Enable the installed plugin with `claude plugin enable egm@egm`.
-Start messages with `/egm:egm-brainstorm`, `/egm:egm-draft`, or `/egm:egm-review`.
+Enable the installed plugin with `claude plugin enable dspec@dspec`.
+Start messages with `/dspec:dspec-brainstorm`, `/dspec:dspec-draft`, or `/dspec:dspec-review`.
 Skills retain `disable-model-invocation: true`: their absence from automatic
 skill discovery is expected. The `Skill` tool refuses these skills, so to run
-another EGM skill (for example `egm-review-loop` or `egm-resolve` during review
+another DSpec skill (for example `dspec-review-loop` or `dspec-resolve` during review
 Stages 7 and 9), read its `SKILL.md` and follow it in the same thread. Do not
-use the `Skill` tool for EGM skills. Keep drafting and orchestration in the
+use the `Skill` tool for DSpec skills. Keep drafting and orchestration in the
 main context.
 Claude Code has no artifact comments. To request draft revisions, edit
 `design_draft.md` directly or add `<!-- -->` comments in it, or give the notes
@@ -30,13 +30,13 @@ Write briefs, drafts, and reports to the user's working directory. The
 per-session scratchpad is not the artifact directory: it belongs to one
 session, and the deliverables must outlive it.
 If the user's prompt or agent instructions file (`CLAUDE.md` or `AGENTS.md`)
-has a line `EGM artifact directory: <path>`, write them to that folder instead.
+has a line `DSpec artifact directory: <path>`, write them to that folder instead.
 Resolve a relative path against the working directory. If a path from an
 instructions file resolves outside the working directory, after following
 symbolic links, ask the user to confirm it before creating the folder or
 writing there. If they decline or no one can confirm, use the working directory
 and say why. Create the folder if it does not exist.
-In Claude Code, `egm:egm-synthesizer` may spawn reviewers (nesting is allowed
+In Claude Code, `dspec:dspec-synthesizer` may spawn reviewers (nesting is allowed
 up to 3 levels by default), or the main context may dispatch reviewers directly.
 In Claude Cowork, subagents cannot spawn further subagents, so dispatch
 reviewers directly from the main context instead of launching a synthesizer
@@ -54,7 +54,7 @@ invoked skill. Never guess a cache version or search another installed copy.
 Review targets and generated artifacts belong to the user's workspace, not the
 plugin cache. Pass absolute resource and target paths to each reviewer.
 
-Personas and standards live in the plugin cache, outside the project. EGM
+Personas and standards live in the plugin cache, outside the project. DSpec
 does not install a permission-approval hook. Approve resource reads through
 Claude Code's normal permission prompts; current versions can surface background
 reviewer prompts in the parent session. For headless runs, the user must grant
@@ -80,22 +80,22 @@ Read(//absolute/plugin/path/skills/**)
 On Windows, write the absolute path either with a leading `//` and a lower-case
 drive letter without the colon, or as a native path:
 
-- `Read(//c/Users/<you>/.claude/plugins/cache/egm/egm/<version>/agents/**)`
-- `Read(C:\Users\<you>\.claude\plugins\cache\egm\egm\<version>\agents\**)`
+- `Read(//c/Users/<you>/.claude/plugins/cache/DSpec/DSpec/<version>/agents/**)`
+- `Read(C:\Users\<you>\.claude\plugins\cache\DSpec\DSpec\<version>\agents\**)`
 
 The form `//C:/Users/...` does not match, and the reads are still denied.
 
 A marketplace install lives in a version folder:
-`.../plugins/cache/<marketplace>/egm/<version>/`. A rule that names one version
+`.../plugins/cache/<marketplace>/DSpec/<version>/`. A rule that names one version
 stops matching after an update. Replacing only the version segment with `*` keeps
 matching across versions and still covers only this plugin's folders. For example,
 on Windows:
 
 ```text
-Read(//c/Users/<you>/.claude/plugins/cache/egm/egm/*/agents/**)
-Read(//c/Users/<you>/.claude/plugins/cache/egm/egm/*/docs/**)
-Read(//c/Users/<you>/.claude/plugins/cache/egm/egm/*/resources/**)
-Read(//c/Users/<you>/.claude/plugins/cache/egm/egm/*/skills/**)
+Read(//c/Users/<you>/.claude/plugins/cache/DSpec/DSpec/*/agents/**)
+Read(//c/Users/<you>/.claude/plugins/cache/DSpec/DSpec/*/docs/**)
+Read(//c/Users/<you>/.claude/plugins/cache/DSpec/DSpec/*/resources/**)
+Read(//c/Users/<you>/.claude/plugins/cache/DSpec/DSpec/*/skills/**)
 ```
 
 Replace the example path; do not copy a guessed cache location. These read rules
@@ -110,10 +110,10 @@ In Claude Code (`/plugin` > Errors), you may see the following advisory warning:
 Default agents/ folder is ignored because the manifest sets "agents"
 ```
 
-This specific advisory is expected with EGM's explicit adapter list. It does not
+This specific advisory is expected with DSpec's explicit adapter list. It does not
 mean the registered adapters failed to load; investigate other errors separately.
 
-EGM maintains two agent directories:
+DSpec maintains two agent directories:
 1. `agents/`: Contains canonical, harness-agnostic reviewer persona markdown prompts loaded by Antigravity and other harnesses.
 2. `.claude-plugin/agents/`: Contains Claude Code adapters. Reviewer adapters use
    `omitClaudeMd: true` and `tools: [Read, Grep, Glob]`; the synthesizer and bootstrap
@@ -129,7 +129,7 @@ names. Keep the explicit adapter list rather than removing it to silence this no
 ## Reviewer isolation
 
 Spawn a new native Agent of the plugin's registered reviewer type for each
-independent review, for example `egm:egm-zoom-out`. Do not fork the conversation
+independent review, for example `dspec:dspec-zoom-out`. Do not fork the conversation
 or resume a previous reviewer. Provide only the task, target, persona/standard
 paths, and explicitly supplied Goldfish context; do not copy parent deliberation.
 
@@ -145,7 +145,7 @@ A plugin subagent's `tools` field cannot restrict Write to specific paths, and
 Claude Code ignores `hooks` and `permissionMode` in plugin subagents. The
 adapter's rule to write only the requested report or brief is therefore an
 instruction, not a host-enforced limit. Writes still follow the session's
-permission rules. When you spawn `egm:egm-synthesizer`, name the artifact
+permission rules. When you spawn `dspec:dspec-synthesizer`, name the artifact
 directory you are using in its task. Otherwise it never sees a line from the
 user's prompt, and it drops a folder outside the working directory that only
 agent instructions name. It has no shell, so it checks that path as written and
@@ -166,13 +166,13 @@ accessible files. Pass any required review constraints explicitly and keep
 unrelated history, logs, and memory out of the review task.
 
 For local testing, load a uniquely named copy with `claude --plugin-dir <copy>`
-to avoid confusion with an already installed `egm` plugin. Validate it with
+to avoid confusion with an already installed `DSpec` plugin. Validate it with
 `claude plugin validate <copy>/.claude-plugin/plugin.json`.
 
 ## Claude Cowork
 
 Claude Cowork uses the same `.claude-plugin` package as Claude Code.
-Install the plugin from claude.ai/plugins or the Cowork plugin panel via marketplace `google/elephant-goldfish-model`.
+Install the plugin from claude.ai/plugins or the Cowork plugin panel via marketplace `FikriNasarudin/dspec`.
 For a candidate package, Customize > Plugins > Add plugin > Upload plugin
 accepts a ZIP containing the Claude manifest, adapters, and shared runtime files.
 Install it and choose **Try in chat**. Record whether the resulting task runs

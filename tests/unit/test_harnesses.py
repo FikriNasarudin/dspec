@@ -1,5 +1,6 @@
 # Copyright 2026 Google LLC.
 # SPDX-License-Identifier: Apache-2.0
+# DSpec modification: include new runtime skills in harness discovery contracts.
 
 """Offline packaging and isolation contracts for shared and host manifests."""
 
@@ -26,8 +27,9 @@ MARKETPLACES = (
     ".cursor-plugin/marketplace.json",
 )
 EXPECTED_SKILLS = {
-    "egm-bootstrap", "egm-brainstorm", "egm-draft", "egm-drift-report",
-    "egm-lite", "egm-resolve", "egm-review", "egm-review-loop",
+    "dspec-bootstrap", "dspec-brainstorm", "dspec-draft", "dspec-drift-report",
+    "dspec-implement", "dspec-lite", "dspec-api-docs", "dspec-resolve",
+    "dspec-review", "dspec-review-loop", "dspec-testing",
 }
 REVIEWERS = (
     "codebase_details", "comprehension", "design_critic",
@@ -69,7 +71,7 @@ def test_portable_manifest_schema() -> None:
   manifest = read_json("plugin.json")
   assert re.fullmatch(NAME_RE, manifest["name"])
   assert re.fullmatch(r"\d+\.\d+\.\d+", manifest["version"])
-  assert manifest["displayName"] == "Elephant-Goldfish Model"
+  assert manifest["displayName"] == "DSpec"
   assert manifest["logo"] == "assets/icon.svg"
   assert (ROOT / manifest["logo"]).is_file()
 
@@ -110,11 +112,11 @@ def test_compatibility_metadata_matches_root(path: str) -> None:
     if field in manifest:
       expected = canonical[field]
       if path == ".claude-plugin/plugin.json" and field == "author":
-        # Anthropic's directory lists Google plugins under the legal entity.
+        # Preserve the upstream author attribution in Claude's marketplace metadata.
         expected = {"name": "Google LLC"}
       assert manifest[field] == expected, f"{path}: {field} drift"
   if "interface" in manifest:
-    assert manifest["interface"]["developerName"] == canonical["author"]["name"]
+    assert manifest["interface"]["developerName"] == "DSpec"
   if "skills" in manifest:
     skills_root = (ROOT / manifest["skills"]).resolve()
     assert skills_root == ROOT / "skills"
@@ -127,7 +129,7 @@ def test_compatibility_metadata_matches_root(path: str) -> None:
 def test_marketplace_resolves_shared_package(path: str) -> None:
   canonical = read_json("plugin.json")
   marketplace = read_json(path)
-  assert marketplace["name"] == "egm"
+  assert marketplace["name"] == "dspec"
   assert len(marketplace["plugins"]) == 1
   entry = marketplace["plugins"][0]
   assert entry["name"] == canonical["name"]
@@ -148,7 +150,7 @@ def test_marketplace_resolves_shared_package(path: str) -> None:
     assert manifest["version"] == canonical["version"]
     for adapter in manifest["agents"]:
       assert (package / adapter).is_file()
-    assert marketplace["owner"] == manifest["author"]
+    assert marketplace["owner"] == {"name": "DSpec"}
     assert entry["author"] == manifest["author"]
     assert entry["homepage"] == canonical["homepage"]
     assert entry["category"] == "development"
@@ -207,7 +209,7 @@ def test_claude_bootstrap_adapter_routes_to_skill() -> None:
   assert config["model"] == "inherit"
   text = adapter.read_text()
   assert "${CLAUDE_PLUGIN_ROOT}/agents/bootstrap_orchestrator.md" in text
-  assert "${CLAUDE_PLUGIN_ROOT}/skills/egm-bootstrap/SKILL.md" in text
+  assert "${CLAUDE_PLUGIN_ROOT}/skills/dspec-bootstrap/SKILL.md" in text
   canonical = frontmatter(ROOT / "agents/bootstrap_orchestrator.md")
   assert canonical["name"] == config["name"]
   manifest = read_json(".claude-plugin/plugin.json")["agents"]
@@ -217,7 +219,7 @@ def test_claude_bootstrap_adapter_routes_to_skill() -> None:
 
 def test_scratch_files_use_private_directories() -> None:
   for path in ("resources/execution_instructions.md",
-               "skills/egm-bootstrap/SKILL.md"):
+               "skills/dspec-bootstrap/SKILL.md"):
     text = " ".join((ROOT / path).read_text(encoding="utf-8").split())
     assert "mktemp -d" in text, f"{path} does not name a private directory"
   instructions = " ".join(
@@ -225,14 +227,14 @@ def test_scratch_files_use_private_directories() -> None:
           encoding="utf-8").split())
   assert "keep the code in a markdown draft block" in instructions
   assert "Do not use fixed, shared paths" in instructions
-  skill = " ".join((ROOT / "skills/egm-bootstrap/SKILL.md").read_text(
+  skill = " ".join((ROOT / "skills/dspec-bootstrap/SKILL.md").read_text(
       encoding="utf-8").split())
   assert "never a fixed, shared path" in skill
   assert "If neither exists, skip them." in skill
 
 
 def test_bootstrap_caps_parallel_workers_and_scouts() -> None:
-  skill = " ".join((ROOT / "skills/egm-bootstrap/SKILL.md").read_text(
+  skill = " ".join((ROOT / "skills/dspec-bootstrap/SKILL.md").read_text(
       encoding="utf-8").split())
   assert "artificial concurrency limits" not in skill
   assert "Sub-Orchestrators in parallel, never more than 5." in skill
@@ -241,13 +243,13 @@ def test_bootstrap_caps_parallel_workers_and_scouts() -> None:
 
 
 def test_bootstrap_writes_markdown_without_running_repository_code() -> None:
-  for path in ("skills/egm-bootstrap/SKILL.md",
+  for path in ("skills/dspec-bootstrap/SKILL.md",
                "agents/bootstrap_orchestrator.md"):
     text = " ".join((ROOT / path).read_text(encoding="utf-8").split())
     assert "Do not execute repository-provided code" in text
     assert "Record verification commands" in text
     assert "without running them" in text
-  skill = (ROOT / "skills/egm-bootstrap/SKILL.md").read_text(encoding="utf-8")
+  skill = (ROOT / "skills/dspec-bootstrap/SKILL.md").read_text(encoding="utf-8")
   assert "npx prettier" not in skill
   scout_prompt = next(
       line.strip() for line in skill.splitlines()
@@ -267,11 +269,11 @@ def test_antigravity_delegation_requires_direct_dispatch() -> None:
   """Antigravity plugin subagents need the root agent to dispatch reviewers."""
   guide = (ROOT / "docs/harnesses.md").read_text(encoding="utf-8")
   assert (
-      "| Antigravity CLI (`agy`) | `invoke_subagent` | Yes | EGM plugin personas "
+      "| Antigravity CLI (`agy`) | `invoke_subagent` | Yes | DSpec plugin personas "
       "require direct dispatch |" in guide)
   assert "direct parallel dispatch" in guide
   assert (
-      "For `egm-bootstrap` on `agy`, use sequential execution so the root "
+      "For `dspec-bootstrap` on `agy`, use sequential execution so the root "
       "agent can dispatch scouts and write the contracts itself."
       in " ".join(guide.split()))
 
@@ -295,7 +297,7 @@ def test_bundled_prompt_dependencies_and_harness_guides() -> None:
     targets = re.findall(r"\[Codex integration\]\(([^)]+)\)", text)
     assert len(targets) == 1
     assert (skill.parent / targets[0]).resolve() == ROOT / "docs/codex.md"
-    if skill.parent.name in {"egm-bootstrap", "egm-review"}:
+    if skill.parent.name in {"dspec-bootstrap", "dspec-review"}:
       assert "`resources/execution_instructions.md`" not in text
       assert "`docs/harnesses.md`" not in text
       assert "${CLAUDE_PLUGIN_ROOT}/resources/execution_instructions.md" in text
@@ -319,7 +321,7 @@ def test_bundled_prompt_dependencies_and_harness_guides() -> None:
 
 def test_artifact_directory_override_is_documented_for_each_harness() -> None:
   # The models match this exact line in the user's prompt or instruction file.
-  marker = "EGM artifact directory: "
+  marker = "DSpec artifact directory: "
   for guide, fallback in (
       ("docs/claude.md", "use the working directory and say why"),
       ("docs/codex.md", "use the working directory and say why"),

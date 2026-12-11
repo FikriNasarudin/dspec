@@ -1,13 +1,13 @@
 # Accessibility
 
 We want people with disabilities to be able to use and contribute to the
-Elephant-Goldfish Model (EGM). Accessibility reports and contributions are
+DSpec (DSpec). Accessibility reports and contributions are
 welcome.
 
 ## Scope and goals
 
 This statement covers the repository's documentation, shared skill content,
-and the [EGM website](https://egm.dev).
+and the [DSpec website](https://github.com/FikriNasarudin/dspec).
 
 Our goal for the website is the Web Content Accessibility Guidelines
 [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/).
@@ -20,7 +20,7 @@ does not depend on color or a diagram alone to convey meaning.
 
 ## Environments and current limits
 
-EGM provides Markdown skills and documentation. Its interactive experience
+DSpec provides Markdown skills and documentation. Its interactive experience
 runs inside a coding agent or host application. See the
 [harness guide](docs/harnesses.md) for installation and verification limits.
 Host support does not establish accessibility support.
@@ -34,7 +34,7 @@ assistive-technology test matrix have not been established for this statement.
 Known limits include:
 
 - Host applications control their own chat, terminal, and plugin interfaces.
-  EGM cannot correct every barrier in those interfaces.
+  DSpec cannot correct every barrier in those interfaces.
 - Model-generated documents may contain unclear text, complex tables, or
   diagrams without adequate text explanations. Human review is still needed.
 - Automated unit and build checks do not establish keyboard usability,
@@ -47,7 +47,7 @@ replace fixing the underlying barrier.
 
 ## Report an accessibility barrier
 
-Use the [bug report template](https://github.com/google/elephant-goldfish-model/issues/new?template=bug_report.yml)
+Use the [bug report template](https://github.com/FikriNasarudin/dspec/issues/new?template=bug_report.yml)
 and identify the report as an accessibility issue. Include what you can:
 
 - The page, document, skill, or task affected.

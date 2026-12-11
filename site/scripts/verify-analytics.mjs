@@ -83,14 +83,14 @@ async function visit(host, { failed = false, holdGtag = false, html = enabled } 
       void respond();
     }
   });
-  await page.goto(`https://${host}${route}?private=secret&utm_source=test#private`, { waitUntil: 'load' });
+  await page.goto(`https://${host}/dspec${route}?private=secret&utm_source=test#private`, { waitUntil: 'load' });
   const gaRequests = () => requests.filter(url => new URL(url).hostname === 'www.googletagmanager.com');
   const collects = () => requests.filter(url => new URL(url).hostname === 'www.google-analytics.com');
   return { page, requests, gaRequests, collects, errors, gtagRequested, releaseGtag: () => releaseGtag() };
 }
 
 try {
-  const delayed = await visit('egm.dev');
+  const delayed = await visit('fikrinasarudin.github.io');
   assert.equal(await delayed.page.evaluate(() => window.__cookieScriptLoaded), true);
   assert.equal(delayed.gaRequests().length, 0, 'GA must not load before asynchronous configuration completes');
   assert.equal(await delayed.page.evaluate(() => window.dataLayer.some(args => args[0] === 'config')), false);
@@ -104,7 +104,7 @@ try {
   await delayed.page.waitForFunction(() => window.__gaCommands.some(args => args[0] === 'config'));
   assert.equal(delayed.gaRequests().length, 1);
   const config = await delayed.page.evaluate(() => window.__gaCommands.find(args => args[0] === 'config')[2]);
-  assert.equal(config.page_location, `https://egm.dev${route}?utm_source=test`);
+  assert.equal(config.page_location, `https://fikrinasarudin.github.io/dspec${route}?utm_source=test`);
   assert.equal(config.allow_google_signals, false);
   assert.equal(config.allow_ad_personalization_signals, false);
   await delayed.page.waitForNetworkIdle();
@@ -143,7 +143,7 @@ try {
   results.push({ case: 'repeated callbacks', pass: true });
   await delayed.page.close();
 
-  const race = await visit('egm.dev', { holdGtag: true });
+  const race = await visit('fikrinasarudin.github.io', { holdGtag: true });
   await race.page.evaluate(() => window.__finishConsent('ACCEPTED'));
   await race.gtagRequested;
   assert.equal(await race.page.evaluate(() => window.__gaCommands), undefined);
@@ -158,7 +158,7 @@ try {
   await race.page.close();
 
   for (const [status, required] of [['REJECTED', true], ['ACCEPTED', false], ['ACCEPTED', true]]) {
-    const initial = await visit('egm.dev');
+    const initial = await visit('fikrinasarudin.github.io');
     await initial.page.evaluate((state, needed) => window.__finishConsent(state, needed), status, required);
     await initial.page.waitForNetworkIdle();
     const granted = status === 'ACCEPTED';
@@ -169,19 +169,19 @@ try {
     await initial.page.close();
   }
 
-  const failure = await visit('egm.dev', { failed: true });
+  const failure = await visit('fikrinasarudin.github.io', { failed: true });
   assert.equal(failure.gaRequests().length, 0);
   assert.equal(await failure.page.evaluate(() => window.dataLayer.some(args => args[0] === 'config')), false);
   assert.deepEqual(failure.errors, []);
   results.push({ case: 'cookie script failure', pass: true });
   await failure.page.close();
 
-  for (const [host, html] of [['preview.example.com', enabled], ['localhost', enabled], ['egm.dev', disabled]]) {
+  for (const [host, html] of [['preview.example.com', enabled], ['localhost', enabled], ['fikrinasarudin.github.io', disabled]]) {
     const gated = await visit(host, { html });
     assert.equal(gated.requests.length, 0);
     assert.equal(await gated.page.evaluate(() => window.dataLayer === undefined), true);
     assert.deepEqual(gated.errors, []);
-    results.push({ case: host === 'egm.dev' ? 'measurement ID unset' : `noncanonical ${host}`, pass: true });
+    results.push({ case: host === 'fikrinasarudin.github.io' ? 'measurement ID unset' : `noncanonical ${host}`, pass: true });
     await gated.page.close();
   }
   console.log(JSON.stringify({ browser: await browser.version(), googleResponses: 'intercepted fixtures; no live vendor verification', results }, null, 2));

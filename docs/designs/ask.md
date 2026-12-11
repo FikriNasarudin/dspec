@@ -95,7 +95,7 @@ sequenceDiagram
 
 ### Where the Skill Reads From
 
-`skills/egm-ask/SKILL.md` opens with the same two-line harness preamble as the
+`skills/dspec-ask/SKILL.md` opens with the same two-line harness preamble as the
 other EGM skills: in Claude Code or Cowork it reads `docs/claude.md`, and in
 Codex or ChatGPT Work it reads `docs/codex.md`. That preamble fixes two
 things:
@@ -262,15 +262,15 @@ when the user asks for it.
 
 | Path | Create/Modify | Change |
 | :--- | :------------ | :----- |
-| `skills/egm-ask/SKILL.md` | Create | Harness preamble, the four question types, stage detection, answer shape, and the pending-gate and read-only rules. The body must stay under the 24,000-byte limit checked by `tests/unit/test_skill_load_limits.py`. |
-| `skills/egm-ask/TEST.md` | Create | Manual verification steps for each question type and stage. |
-| `skills/egm-ask/test_scenarios.yaml` | Create | Behavioral scenarios from Testing below. |
-| `skills/egm-ask/agents/openai.yaml` | Create | Display name and icon metadata, matching the other skills. |
-| `skills/egm-ask/assets/icon.svg` | Create | Skill icon following [skill_icons.md](skill_icons.md). |
+| `skills/dspec-ask/SKILL.md` | Create | Harness preamble, the four question types, stage detection, answer shape, and the pending-gate and read-only rules. The body must stay under the 24,000-byte limit checked by `tests/unit/test_skill_load_limits.py`. |
+| `skills/dspec-ask/TEST.md` | Create | Manual verification steps for each question type and stage. |
+| `skills/dspec-ask/test_scenarios.yaml` | Create | Behavioral scenarios from Testing below. |
+| `skills/dspec-ask/agents/openai.yaml` | Create | Display name and icon metadata, matching the other skills. |
+| `skills/dspec-ask/assets/icon.svg` | Create | Skill icon following [skill_icons.md](skill_icons.md). |
 | `docs/getting_started.md` | Modify | Add the "What to run next" stage table and a `/egm-ask` entry. |
 | `scripts/pack_plugin.py` | Modify | Add `egm-ask` to the skill list. |
 | `tests/unit/test_harnesses.py` | Modify | Add `egm-ask` to `EXPECTED_SKILLS`. |
-| `tests/unit/test_packaging.py` | Modify | Add `skills/egm-ask/SKILL.md` to the expected packaged files. |
+| `tests/unit/test_packaging.py` | Modify | Add `skills/dspec-ask/SKILL.md` to the expected packaged files. |
 | `README.md` | Modify | List `/egm-ask` with the other commands. |
 | `docs/designs/architecture.md` | Modify | Add `egm-ask` to the Skills Layer list. |
 | `docs/designs/skill_icons.md` | Modify | Update the skill count. |
@@ -287,7 +287,7 @@ when the user asks for it.
 
 ## Testing
 
-`skills/egm-ask/test_scenarios.yaml` uses the same scenario format as the other
+`skills/dspec-ask/test_scenarios.yaml` uses the same scenario format as the other
 skills' suites and covers at least:
 
 1.  Empty workspace, no question: suggests `egm-brainstorm` or `egm-bootstrap`.

@@ -1,10 +1,12 @@
 {
-  "name": "egm",
+  "name": "dspec",
   "version": "0.2.0",
   "description": "Develop ideas with context and review documents with fresh eyes.",
-  "author": {"name": "Google"},
-  "homepage": "https://egm.dev",
-  "repository": "https://github.com/google/elephant-goldfish-model",
+  "author": {
+    "name": "Google"
+  },
+  "homepage": "https://github.com/FikriNasarudin/dspec",
+  "repository": "https://github.com/FikriNasarudin/dspec",
   "license": "Apache-2.0",
   "logo": ".cursor-plugin/assets/icon.svg",
   "skills": "./skills/",

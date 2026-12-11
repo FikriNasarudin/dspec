@@ -5,7 +5,7 @@ description: Get a fresh AI review of a design doc or plan before you share it. 
 
 ## What can review a design doc before I share it?
 
-EGM is an open-source plugin for AI assistants. You develop a plan with an assistant that knows the background. Reviewers that do not see the conversation then read the plan and report what is missing or unclear.
+DSpec is an open-source plugin for AI assistants. You develop a plan with an assistant that knows the background. Reviewers that do not see the conversation then read the plan and report what is missing or unclear.
 
 You check the findings and decide what to change. A review is a source of feedback, not proof that a plan is correct.
 
@@ -23,24 +23,24 @@ You choose how the review runs: stop after each stage, or run every stage and wr
 To review an existing design document, README, or PR plan saved as Markdown:
 
 ```text
-/egm-review docs/designs/webhooks.md
+/dspec-review docs/designs/webhooks.md
 ```
 
-Use the path to your file. In Antigravity (agy CLI) and Claude Code, add the `/egm:` prefix, for example `/egm:egm-review`. In Codex, select the EGM skill from the skill picker.
+Use the path to your file. In Antigravity (agy CLI) and Claude Code, add the `/dspec:` prefix, for example `/dspec:dspec-review`. In Codex, select the DSpec skill from the skill picker.
 
 Each stage writes its findings to a report. Read the report, then choose whether to continue, update the document first, or pause.
 
-The Review skill page lists the stages and options when you [review a software design](/skills/egm-review). To see [how drafting and review fit together](/workflow), read the workflow page.
+The Review skill page lists the stages and options when you [review a software design](/skills/dspec-review). To see [how drafting and review fit together](/workflow), read the workflow page.
 
 ## How does this differ from a review in the same chat?
 
-If you ask the assistant that wrote the plan to review it, that assistant already knows the background. EGM reviewers start from zero. They read the written plan and the source material it references, without the earlier conversation.
+If you ask the assistant that wrote the plan to review it, that assistant already knows the background. DSpec reviewers start from zero. They read the written plan and the source material it references, without the earlier conversation.
 
-A review does not replace tests or human judgment. If your application cannot create fresh reviewer sessions, EGM stops the review instead of running it in the same context.
+A review does not replace tests or human judgment. If your application cannot create fresh reviewer sessions, DSpec stops the review instead of running it in the same context.
 
-## What EGM adds
+## What DSpec adds
 
-EGM is built around a fresh context. Reviewers do not see the drafting conversation. You choose which findings to address, with the assistant or by editing the document yourself. The plugin can also help you draft the plan, not only review it: `/egm-brainstorm` explores the idea, `/egm-draft` writes the document, and `/egm-review` runs the review.
+DSpec is built around a fresh context. Reviewers do not see the drafting conversation. You choose which findings to address, with the assistant or by editing the document yourself. The plugin can also help you draft the plan, not only review it: `/dspec-brainstorm` explores the idea, `/dspec-draft` writes the document, and `/dspec-review` runs the review.
 
 A review uses several AI agents, so it uses more of your model allowance than a normal conversation.
 
@@ -50,13 +50,13 @@ A student can bring a project proposal. An architect can bring a design brief. A
 
 You do not need to write software to install the plugin.
 
-The built-in draft and design-review workflow targets software. For other documents, use [Custom review](/skills/egm-review-loop) (`/egm-review-loop`) and choose reviewers and standards that fit the work.
+The built-in draft and design-review workflow targets software. For other documents, use [Custom review](/skills/dspec-review-loop) (`/dspec-review-loop`) and choose reviewers and standards that fit the work.
 
 ## Who is it not for?
 
 - Review workflows require an application that can run isolated subagents. Cloud support remains partial. Check the [install guide](/install) for the current limits.
 - The ChatGPT and Codex desktop listing is desktop only.
-- For small iterations, spec revisions, refactors, and bug fixes, use [Lite](/skills/egm-lite) (`/egm-lite`) instead of a full design review.
+- For small iterations, spec revisions, refactors, and bug fixes, use [Lite](/skills/dspec-lite) (`/dspec-lite`) instead of a full design review.
 
 ## How do I get AI to find the gaps in my plan?
 
@@ -64,18 +64,18 @@ Write down the goal, constraints, and decisions a reviewer needs to understand. 
 
 The reviewers report what is missing or unclear. Check the findings yourself before you change anything.
 
-You can try the method before installing the plugin. Read the [repository setup guide](https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md) and Dave Rensin’s article, [Elephants, Goldfish, and the New Golden Age of Software Engineering](https://medium.com/@drensin/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874).
+You can try the method before installing the plugin. Read the [repository setup guide](https://github.com/FikriNasarudin/dspec/blob/main/docs/getting_started.md) and Dave Rensin’s article, [Elephants, Goldfish, and the New Golden Age of Software Engineering](https://medium.com/@drensin/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874).
 
 ## My AI assistant agrees with everything in my design doc. How do I get honest feedback?
 
 The assistant that helped you write the plan already shares your context. Start a review with no conversation history, and give the reviewers the written document.
 
-EGM does that by starting fresh reviewers from zero. They report what is missing or unclear. You decide what to change.
+DSpec does that by starting fresh reviewers from zero. They report what is missing or unclear. You decide what to change.
 
 ## Is there a Claude Code plugin for reviewing plans and specs?
 
-EGM is an open-source plugin that runs in Claude Code. It also runs in ChatGPT and Codex desktop, Codex CLI, Claude Cowork, and Antigravity.
+DSpec is an open-source plugin that runs in Claude Code. It also runs in ChatGPT and Codex desktop, Codex CLI, Claude Cowork, and Antigravity.
 
-Follow the [install guide](/install) for the commands, setup steps, and current application limits. Start a new session after installation, then review a plan or spec with `/egm-review` followed by the path to your document. You can also [view the source](https://github.com/google/elephant-goldfish-model).
+Follow the [install guide](/install) for the commands, setup steps, and current application limits. Start a new session after installation, then review a plan or spec with `/dspec-review` followed by the path to your document. You can also [view the source](https://github.com/FikriNasarudin/dspec).
 
 The license is Apache 2.0. This is not an officially supported Google product.

@@ -5,7 +5,7 @@
 This adapter targets OpenCode CLI **1.18.29**, with V1 `task` and `permission` interfaces.
 It does not target V2 `subagent` or `permissions` interfaces.
 Installation checks do not establish workflow or isolation support.
-Maintainer approval, live workflows, and isolation verification remain pending under [#146](https://github.com/google/elephant-goldfish-model/issues/146).
+Maintainer approval, live workflows, and isolation verification remain pending under [#146](https://github.com/FikriNasarudin/dspec/issues/146).
 The proposed architecture is in [the additional harness design](designs/additional-harnesses.md).
 
 ## Install
@@ -19,7 +19,7 @@ If it cannot remove the destination, it prints the path. Delete that directory b
 
 ```sh
 git rev-parse HEAD
-python3 adapters/opencode/install.py /absolute/egm-opencode-candidate
+python3 adapters/opencode/install.py /absolute/dspec-opencode-candidate
 opencode --version
 ```
 
@@ -32,25 +32,25 @@ npm install --prefix /absolute/opencode-v1 opencode-ai@1.18.29
 
 Inspect the generated `opencode.json` and `installation.json` before use.
 The latter records package identity and SHA-256 hashes of all bundled files.
-The native configuration contains eight commands, eight reviewers, and the `egm` primary agent.
+The native configuration contains eight commands, eight reviewers, and the `DSpec` primary agent.
 Native skill aliases use the canonical frontmatter names and link to the unchanged skill directories.
 
 Start OpenCode from the project directory with the candidate configuration:
 
 ```sh
-OPENCODE_CONFIG=/absolute/egm-opencode-candidate/opencode.json opencode --agent egm
+OPENCODE_CONFIG=/absolute/dspec-opencode-candidate/opencode.json opencode --agent DSpec
 ```
 
 Model calls require separate user authorization. Installation and version checks do not require model calls.
-Select `egm` before native skill use. Other primary agents do not receive this adapter's dispatch instructions.
+Select `DSpec` before native skill use. Other primary agents do not receive this adapter's dispatch instructions.
 For review text, use an ordinary message rather than a slash command. For example:
 
 ```text
-Use the egm-review skill to review /absolute/path/design.md.
+Use the dspec-review skill to review /absolute/path/design.md.
 ```
 
 Paste material into that ordinary message, or save it in a file for the agent to read.
-The generated `/egm-brainstorm`, `/egm-draft`, and `/egm-review` commands retain
+The generated `/dspec-brainstorm`, `/dspec-draft`, and `/dspec-review` commands retain
 OpenCode's native command syntax. Their arguments are not literal text: OpenCode
 evaluates shell markers (an exclamation mark followed by a command in backticks)
 before agent tool permissions apply. Do not paste untrusted review material into
@@ -65,7 +65,7 @@ Resolve `agents/`, `resources/`, and `docs/` against that root.
 Resolve `references/` against the canonical skill directory, after resolving its alias.
 Resolve user files against the project directory. Never substitute project files for bundled personas.
 
-Dispatch reviewers directly from `egm` with the V1 `task` tool.
+Dispatch reviewers directly from `DSpec` with the V1 `task` tool.
 Set `subagent_type` to the persona's canonical frontmatter name.
 Supply `description` and `prompt`. Omit `task_id` to create a fresh session.
 Use foreground tasks. Do not enable background dispatch or reuse a reviewer session.
@@ -104,7 +104,7 @@ Shell commands, edits, network tools, MCP tools, skills, and delegation remain d
 The primary agent requests permission for other tools, including writes.
 For an external target, move a fixture into the project or review a narrow permission change separately.
 
-Honor `EGM artifact directory: <path>` in the user's prompt or loaded instructions.
+Honor `DSpec artifact directory: <path>` in the user's prompt or loaded instructions.
 Resolve a relative output directory against the project directory. Otherwise retain the canonical output filenames and working-directory default.
 Preserve each readiness, section, and stage approval gate. Ask one plain-text question when the native question tool is unavailable.
 Wait for the user's answer. Missing tools and elapsed time do not constitute approval.
@@ -138,19 +138,19 @@ npm ci --ignore-scripts --prefix tests/integration/opencode-ci
 python tests/integration/opencode_native_probe.py \
   --source . \
   --opencode tests/integration/opencode-ci/node_modules/opencode-linux-x64/bin/opencode \
-  --output /tmp/egm-opencode-probe-new
+  --output /tmp/dspec-opencode-probe-new
 ```
 
 Choose an output path that does not exist. A passing probe does not establish
 live model behavior, full workflows, or general reviewer isolation.
 
-On 2026-10-24, OpenCode `1.18.29` accepted the generated configuration through `debug config` and `debug agent egm-style`.
+On 2026-10-24, OpenCode `1.18.29` accepted the generated configuration through `debug config` and `debug agent dspec-style`.
 The historical reviewer toolset enabled `read`, `glob`, and `grep`. The current
 candidate denies `grep` to preserve the `.env` read restriction.
 The `debug skill` command discovered all seven skills from the installed candidate paths.
 These commands made no model calls. This result does not prove task execution or runtime permission enforcement.
 Separate XDG directories did not prevent discovery of home-directory skills. A clean verification profile must account for those locations too.
-This historical note does not identify the tested EGM commit or installed bundle
+This historical note does not identify the tested DSpec commit or installed bundle
 checksum. Repeat discovery against the pinned candidate before relying on it for
 that candidate.
 

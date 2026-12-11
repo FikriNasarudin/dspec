@@ -1,6 +1,6 @@
-# Agent Guidelines for Elephant-Goldfish Model (EGM)
+# Agent Guidelines for DSpec
 
-You are assisting development in the EGM repository.
+You are assisting development in the DSpec repository.
 
 Before opening an issue or posting GitHub feedback, follow the
 [contributor guidance](CONTRIBUTING.md#issues-and-review-comments) and the
@@ -8,6 +8,7 @@ Before opening an issue or posting GitHub feedback, follow the
 
 ## Contribution Boundaries
 
+* **Apache-2.0 Compliance**: The repository's `LICENSE` permits modification and redistribution, subject to its conditions. Preserve relevant upstream copyright, patent, trademark, and attribution notices in source files and metadata; do not replace Google attribution with DSpec attribution. Keep the Apache license with distributions, and preserve applicable notices from any upstream `NOTICE` file. Before distributing modified files—including public pushes, plugin packages, or releases—ensure every modified file carries a prominent, format-appropriate notice stating that DSpec changed it. Do not use Google marks as DSpec branding or imply Google endorsement. Check file-specific licenses before changing third-party material; if a notice's relevance is unclear, leave it intact and ask the human maintainer.
 * **Google CLA**: Before opening a pull request, ask the human contributor to
   confirm they are covered by the [Google Contributor License Agreement](https://cla.developers.google.com/).
   Open the pull request only after they confirm coverage. See
@@ -49,11 +50,11 @@ Before opening an issue or posting GitHub feedback, follow the
 * **PR Labels**: Add or suggest the applicable labels: `docs`, `site`, `ci`, or `deps`.
   Maintainers control `design-ready` and `pr-ready`. Never apply these two labels.
 * **Harness Evidence**: For a harness support change, record in the Verification section the
-  host and version, the installation result, and the evidence for `egm-brainstorm`, `egm-draft`,
-  and `egm-review`. Write `not run` for a check that you did not run.
+  host and version, the installation result, and the evidence for `dspec-brainstorm`, `dspec-draft`,
+  and `dspec-review`. Write `not run` for a check that you did not run.
 * **Clear Change Summary**: In every pull request, explicitly list all key changes
   made and why. For feature proposals, define clear in-scope Goals and out-of-scope
-  Non-Goals in the checked-in EGM design document (`docs/designs/<name>.md`).
+  Non-Goals in the checked-in DSpec design document (`docs/designs/<name>.md`).
 
 ## Issue Intake
 

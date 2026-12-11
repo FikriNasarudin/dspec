@@ -3,12 +3,12 @@
 Build a runtime folder and ZIP using only Python's standard library:
 
 ```sh
-python3 scripts/pack_plugin.py --target claude --output /tmp/egm-release
-python3 scripts/pack_plugin.py --target openai --output /tmp/egm-release
+python3 scripts/pack_plugin.py --target claude --output /tmp/dspec-release
+python3 scripts/pack_plugin.py --target openai --output /tmp/dspec-release
 ```
 
-The output contains `egm-claude/` and `egm-claude.zip`, or `egm-openai/`
-and `egm-openai.zip`. Existing outputs are refused. ZIP entry order,
+The output contains `dspec-claude/` and `dspec-claude.zip`, or `dspec-openai/`
+and `dspec-openai.zip`. Existing outputs are refused. ZIP entry order,
 timestamps, and permissions are fixed; identical inputs produce identical
 archives on the same Python/zlib runtime.
 
@@ -30,5 +30,5 @@ a repository, plugin path, and tracked branch. It does not accept a ZIP. Publish
 the runtime to a generated branch as described in
 [Claude release-branch distribution](designs/claude_release_branch_distribution.md)
 before submitting.
-For OpenAI, upload `egm-openai.zip`. Build output
+For OpenAI, upload `dspec-openai.zip`. Build output
 alone does not establish installation, workflow support, or directory approval.

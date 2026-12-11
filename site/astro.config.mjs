@@ -20,17 +20,18 @@ const sitemapXml = {
   },
 };
 
-// Static landing site for https://egm.dev, deployed to GitHub Pages.
-// Analytics and Cookie Notification Bar load only on canonical egm.dev when
+// Static landing site for https://fikrinasarudin.github.io/dspec, deployed to GitHub Pages.
+// Analytics and Cookie Notification Bar load only on the canonical DSpec Pages host when
 // PUBLIC_GA_MEASUREMENT_ID is configured; forks and local builds make zero
 // runtime requests to Google hosts.
 export default defineConfig({
-  site: 'https://egm.dev',
+  site: 'https://fikrinasarudin.github.io',
+  base: '/dspec',
   output: 'static',
   trailingSlash: 'never',
 
   integrations: [starlight({
-    title: 'Elephant-Goldfish Model',
+    title: 'DSpec',
     description: 'Develop ideas with context and review documents with fresh eyes.',
     favicon: '/favicon.svg',
     disable404Route: true,
@@ -57,14 +58,14 @@ export default defineConfig({
       ] },
       { label: 'Skills', items: [
         { label: 'Overview', slug: 'skills' },
-        { label: 'Brainstorm', slug: 'skills/egm-brainstorm' },
-        { label: 'Draft', slug: 'skills/egm-draft' },
-        { label: 'Review', slug: 'skills/egm-review' },
-        { label: 'Resolve findings', slug: 'skills/egm-resolve' },
-        { label: 'Lite', slug: 'skills/egm-lite' },
-        { label: 'Custom review', slug: 'skills/egm-review-loop' },
-        { label: 'Document a codebase', slug: 'skills/egm-bootstrap' },
-        { label: 'Check for drift', slug: 'skills/egm-drift-report' },
+        { label: 'Brainstorm', slug: 'skills/dspec-brainstorm' },
+        { label: 'Draft', slug: 'skills/dspec-draft' },
+        { label: 'Review', slug: 'skills/dspec-review' },
+        { label: 'Resolve findings', slug: 'skills/dspec-resolve' },
+        { label: 'Lite', slug: 'skills/dspec-lite' },
+        { label: 'Custom review', slug: 'skills/dspec-review-loop' },
+        { label: 'Document a codebase', slug: 'skills/dspec-bootstrap' },
+        { label: 'Check for drift', slug: 'skills/dspec-drift-report' },
       ] },
       { label: 'How-to', items: [
         { label: 'Overview', slug: 'guides' },
@@ -72,7 +73,7 @@ export default defineConfig({
       ] },
     ],
     plugins: [starlightLlmsTxt({
-      details: 'The default draft and review workflow targets software designs. For other documents, configure reviewers and standards with /egm-review-loop. Humans check the findings and approve changes.',
+      details: 'The default draft and review workflow targets software designs. For other documents, configure reviewers and standards with /dspec-review-loop. Humans check the findings and approve changes.',
     })],
   }), sitemapXml],
 
@@ -83,7 +84,7 @@ export default defineConfig({
     '/docs/getting-started': '/getting-started',
     '/docs/workflow': '/workflow',
     '/docs/skills': '/skills',
-    ...Object.fromEntries(['bootstrap', 'brainstorm', 'draft', 'drift-report', 'lite', 'resolve', 'review', 'review-loop'].map(skill => [`/docs/skills/egm-${skill}`, `/skills/egm-${skill}`])),
+    ...Object.fromEntries(['bootstrap', 'brainstorm', 'draft', 'drift-report', 'lite', 'resolve', 'review', 'review-loop'].map(skill => [`/docs/skills/dspec-${skill}`, `/skills/dspec-${skill}`])),
   },
 
   fonts: [

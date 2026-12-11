@@ -26,7 +26,7 @@ html {
 body {
   margin: 0;
   background: var(--md-sys-color-surface);
-  color: var(--egm-color-text);
+  color: var(--dspec-color-text);
   font: var(--md-sys-typescale-body-md);
   font-family: var(--font-display);
   letter-spacing: var(--md-sys-typescale-body-md-tracking);

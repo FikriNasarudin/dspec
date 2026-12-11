@@ -12,7 +12,7 @@ reviewer permissions, installation, or the Elephant-Goldfish logo.
 
 ## Source and geometry
 
-Each `skills/egm-*/assets/icon.svg` is the canonical asset. Keep the SVGs
+Each `skills/dspec-*/assets/icon.svg` is the canonical asset. Keep the SVGs
 self-contained, with a title and a 24 by 24 viewBox. Visible ink stays inside
 the 20 px keyline. Optical size and positioning corrections are part of the
 artwork; do not normalize individual bounding boxes or stroke widths.
@@ -50,3 +50,11 @@ All eight marks must remain legible beside their labels.
 
 The shared artwork and runtime-packaging PR #136 are merged. Artwork and
 metadata checks do not establish native-host workflow support.
+
+## Project mark refresh (2026-12-11)
+
+The project mark now uses a DSpec document-and-check monogram in the existing
+blue/orange palette. The canonical mark is `assets/icon.svg`; the Cursor copy,
+Claude PNG icon, website favicon, README header, and website navigation use the
+DSpec mark. Per-skill icons remain unchanged. The elephant and goldfish variants
+remain available to illustrate the EGM workflow on the home page.

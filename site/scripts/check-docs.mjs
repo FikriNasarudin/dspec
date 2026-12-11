@@ -1,3 +1,4 @@
+// DSpec modification: verify the added skill documentation routes.
 import assert from 'node:assert/strict';
 import { readFile, readdir, access } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -29,13 +30,13 @@ try {
   globalThis.fetch = originalFetch;
 }
 
-const source = fileURLToPath(new URL('../../skills/egm-draft/SKILL.md', import.meta.url));
-assert.equal(repositoryLink('../../docs/codex.md', source), 'https://github.com/google/elephant-goldfish-model/blob/main/docs/codex.md');
-assert.equal(repositoryLink('references/design_doc.md', source), 'https://github.com/google/elephant-goldfish-model/blob/main/skills/egm-draft/references/design_doc.md');
-for (const url of ['#section', '/guide', 'https://egm.dev', 'mailto:hello@example.com']) assert.equal(repositoryLink(url, source), url);
-assert.equal(repositoryLink('../../docs/codex.md#verification', source), 'https://github.com/google/elephant-goldfish-model/blob/main/docs/codex.md#verification');
-assert.equal(repositoryLink('../../docs/', source), 'https://github.com/google/elephant-goldfish-model/tree/main/docs/');
-assert.equal(repositoryLink('../../site/public/favicon.svg', source, true), 'https://raw.githubusercontent.com/google/elephant-goldfish-model/main/site/public/favicon.svg');
+const source = fileURLToPath(new URL('../../skills/dspec-draft/SKILL.md', import.meta.url));
+assert.equal(repositoryLink('../../docs/codex.md', source), 'https://github.com/FikriNasarudin/dspec/blob/main/docs/codex.md');
+assert.equal(repositoryLink('references/design_doc.md', source), 'https://github.com/FikriNasarudin/dspec/blob/main/skills/dspec-draft/references/design_doc.md');
+for (const url of ['#section', '/guide', 'https://fikrinasarudin.github.io/dspec', 'mailto:hello@example.com']) assert.equal(repositoryLink(url, source), url);
+assert.equal(repositoryLink('../../docs/codex.md#verification', source), 'https://github.com/FikriNasarudin/dspec/blob/main/docs/codex.md#verification');
+assert.equal(repositoryLink('../../docs/', source), 'https://github.com/FikriNasarudin/dspec/tree/main/docs/');
+assert.equal(repositoryLink('../../site/public/favicon.svg', source, true), 'https://raw.githubusercontent.com/FikriNasarudin/dspec/main/site/public/favicon.svg');
 assert.equal(repositoryLink('[RelativePath]#L1', source), '[RelativePath]#L1');
 assert.throws(() => repositoryLink('../../../outside.md', source), /escapes/);
 assert.throws(() => repositoryLink('missing-file.md', source), /ENOENT/);
@@ -46,12 +47,12 @@ const imageTree = { children: [
 ] };
 transformRepositoryMarkdown(imageTree, source);
 for (const node of [imageTree.children[0], imageTree.children[2]]) {
-  assert.equal(node.url, 'https://raw.githubusercontent.com/google/elephant-goldfish-model/main/site/public/favicon.svg');
+  assert.equal(node.url, 'https://raw.githubusercontent.com/FikriNasarudin/dspec/main/site/public/favicon.svg');
 }
 const tree = { children: [{ type: 'heading', depth: 1 }, { type: 'paragraph', children: [{ type: 'link', url: '../../docs/codex.md' }] }, { type: 'code', value: '[Example](./example.md)' }] };
 transformRepositoryMarkdown(tree, source);
 assert.equal(tree.children.length, 2);
-assert.equal(tree.children[0].children[0].url, 'https://github.com/google/elephant-goldfish-model/blob/main/docs/codex.md');
+assert.equal(tree.children[0].children[0].url, 'https://github.com/FikriNasarudin/dspec/blob/main/docs/codex.md');
 assert.equal(tree.children[1].value, '[Example](./example.md)');
 
 const fixture = '[Guide](../../docs/codex.md#verification)\n\n[Folder](../../docs/)\n\n![Inline](../../site/public/favicon.svg)\n\n![Reference][mark]\n\n[mark]: ../../site/public/favicon.svg';
@@ -62,13 +63,13 @@ const fixtureTree = markdownProcessor.parse(fixture);
 transformRepositoryMarkdown(fixtureTree, source);
 const exported = markdownProcessor.stringify(fixtureTree);
 for (const output of [rendered.code, exported]) {
-  assert.ok(output.includes('https://github.com/google/elephant-goldfish-model/blob/main/docs/codex.md#verification'));
-  assert.ok(output.includes('https://github.com/google/elephant-goldfish-model/tree/main/docs/'));
-  assert.ok(output.includes('https://raw.githubusercontent.com/google/elephant-goldfish-model/main/site/public/favicon.svg'));
+  assert.ok(output.includes('https://github.com/FikriNasarudin/dspec/blob/main/docs/codex.md#verification'));
+  assert.ok(output.includes('https://github.com/FikriNasarudin/dspec/tree/main/docs/'));
+  assert.ok(output.includes('https://raw.githubusercontent.com/FikriNasarudin/dspec/main/site/public/favicon.svg'));
   assert.ok(!output.includes('blob/main/site/public/favicon.svg'));
 }
 
-const pages = ['install', 'guide', 'getting-started', 'workflow', 'skills', 'skills/egm-bootstrap', 'skills/egm-brainstorm', 'skills/egm-draft', 'skills/egm-drift-report', 'skills/egm-lite', 'skills/egm-resolve', 'skills/egm-review', 'skills/egm-review-loop', 'guides', 'guides/review-a-design-doc'];
+const pages = ['install', 'guide', 'getting-started', 'workflow', 'skills', 'skills/dspec-api-docs', 'skills/dspec-bootstrap', 'skills/dspec-brainstorm', 'skills/dspec-draft', 'skills/dspec-drift-report', 'skills/dspec-implement', 'skills/dspec-lite', 'skills/dspec-resolve', 'skills/dspec-review', 'skills/dspec-review-loop', 'skills/dspec-testing', 'guides', 'guides/review-a-design-doc'];
 const skillNames = (await readdir(new URL('../../skills/', import.meta.url), { withFileTypes: true }))
   .filter(entry => entry.isDirectory()).map(entry => entry.name);
 for (const name of skillNames) {
@@ -83,24 +84,24 @@ for (const page of pages) {
   assert.ok(html.includes('type="text/markdown"'), `${page}: discoverable Markdown`);
   assert.ok(markdown.startsWith('# '), `${page}: Markdown title`);
   assert.ok(!markdown.includes('<nav'), `${page}: no page chrome`);
-  for (const [, asset] of html.matchAll(/(?:href|src)="(\/_astro\/[^"?#]+)"/g)) {
-    await access(new URL(`../dist${asset}`, import.meta.url));
+  for (const [, asset] of html.matchAll(/(?:href|src)="(\/dspec\/_astro\/[^"?#]+)"/g)) {
+    await access(new URL(`../dist${asset.replace(/^\/dspec/, '')}`, import.meta.url));
   }
 }
 for (const file of ['llms.txt', 'llms-full.txt', 'llms-small.txt', 'pagefind/pagefind.js']) await access(new URL(`../dist/${file}`, import.meta.url));
 const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
-for (const page of pages) assert.ok(sitemap.includes(`<loc>https://egm.dev/${page}</loc>`), `${page}: listed in sitemap.xml`);
+for (const page of pages) assert.ok(sitemap.includes(`<loc>https://fikrinasarudin.github.io/dspec/${page}</loc>`), `${page}: listed in sitemap.xml`);
 const redirects = [['docs', 'guide'], ['docs/getting-started', 'getting-started'], ['docs/workflow', 'workflow'], ['docs/skills', 'skills'],
   ...pages.filter(page => page.startsWith('skills/')).map(page => [`docs/${page}`, page])];
 for (const [oldPath, target] of redirects) {
   const html = await readFile(new URL(`../dist/${oldPath}/index.html`, import.meta.url), 'utf8');
-  assert.ok(html.includes(`content="0;url=/${target}"`), `${oldPath}: redirect target`);
+  assert.ok(html.includes(`content="0;url=/dspec/${target}"`), `${oldPath}: redirect target`);
 }
 const notFound = await readFile(new URL('../dist/404.html', import.meta.url), 'utf8');
 assert.match(notFound, /<h1\b[^>]*>Page not found<\/h1>/);
 assert.match(notFound, /Return to the home page/);
 assert.match(notFound, /Cookies management controls/);
 const full = await readFile(new URL('../dist/llms-full.txt', import.meta.url), 'utf8');
-assert.ok(full.includes('egm-review-loop'));
+assert.ok(full.includes('dspec-review-loop'));
 assert.ok(full.includes('Getting started'));
 console.log('Documentation routes, Markdown exports, repository links, sitemap.xml, llms.txt and search index passed.');

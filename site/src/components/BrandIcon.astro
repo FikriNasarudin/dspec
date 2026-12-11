@@ -1,0 +1,12 @@
+---
+import icon from '../../../assets/icon.svg?url';
+// DSpec modification: load the shared project identity asset.
+
+interface Props {
+  size?: number | string;
+}
+
+const { size = 34 } = Astro.props;
+---
+
+<img src={icon} width={size} height={size} alt="" aria-hidden="true" />

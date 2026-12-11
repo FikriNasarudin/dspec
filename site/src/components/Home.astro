@@ -1,9 +1,9 @@
 ---
 import Button from './gb/Button.astro';
-import Explainer from './Explainer.astro';
 import Mark from './Mark.astro';
 import Symbol from './gb/Symbol.astro';
-const repo = 'https://github.com/google/elephant-goldfish-model';
+const repo = 'https://github.com/FikriNasarudin/dspec';
+const local = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 const article = 'https://medium.com/@drensin/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874';
 const findings = [
   { question: 'Who staffs the desk?', detail: 'The plan names no person and no rota.' },
@@ -13,22 +13,22 @@ const findings = [
 const startingPoints = [
   { title: 'Develop an idea', text: 'Work through the questions and write a brief.', href: '/getting-started' },
   { title: 'Review a design doc', text: 'Get a fresh AI review before you share it.', href: '/guides/review-a-design-doc' },
-  { title: 'Review another type of document', text: 'Choose reviewers and standards for a plan you already have.', href: '/skills/egm-review-loop' },
-  { title: 'Check for drift', text: 'Compare software documentation with the current code.', href: '/skills/egm-drift-report' },
+  { title: 'Review another type of document', text: 'Choose reviewers and standards for a plan you already have.', href: '/skills/dspec-review-loop' },
+  { title: 'Check for drift', text: 'Compare software documentation with the current code.', href: '/skills/dspec-drift-report' },
 ];
 const applications = [
-  { name: 'ChatGPT and Codex desktop', step: 'Open the plugin page and select Install. This listing is desktop only.', href: 'https://chatgpt.com/plugins/plugins_6aeb90f47ec88191a3c107e01d3eb357', action: 'Open the plugin page' },
-  { name: 'Claude Cowork', step: 'Open the plugin panel and add this marketplace.', copy: 'google/elephant-goldfish-model' },
-  { name: 'Claude Code', step: 'Run this command, then start a new session.', copy: 'claude plugin marketplace add google/elephant-goldfish-model && \\\nclaude plugin install egm@egm' },
-  { name: 'Codex CLI', step: 'Run this command, then start a new session.', copy: 'codex plugin marketplace add google/elephant-goldfish-model && \\\ncodex plugin add egm@egm' },
+  { name: 'ChatGPT and Codex desktop', step: 'No public listing is available for this fork yet. Use the install guide to build or import the plugin.', href: `${repo}/blob/main/docs/harnesses.md#install`, action: 'Open install guide' },
+  { name: 'Claude Cowork', step: 'Open the plugin panel and add this marketplace.', copy: 'FikriNasarudin/dspec' },
+  { name: 'Claude Code', step: 'Run this command, then start a new session.', copy: 'claude plugin marketplace add FikriNasarudin/dspec && \\\nclaude plugin install dspec@dspec' },
+  { name: 'Codex CLI', step: 'Run this command, then start a new session.', copy: 'codex plugin marketplace add FikriNasarudin/dspec && \\\ncodex plugin add dspec@dspec' },
   { name: 'Antigravity', step: 'Run this command, then start a new session.', copy: `agy plugin install ${repo}` },
 ];
 ---
 <section class="wrap hero">
   <div class="introduction">
-    <h1>Elephant-Goldfish Model</h1>
-    <p class="lead">EGM is an open-source plugin for AI assistants. You develop a plan with an assistant that knows the background. Reviewers that do not see the conversation then read the plan and report what is missing or unclear.</p>
-    <div class="actions"><Button color="outlined" size="md" href="/install">Install</Button><a href="/getting-started">Get started</a></div>
+    <h1>DSpec</h1>
+    <p class="lead">DSpec is an open-source plugin for AI assistants. You develop a plan with an assistant that knows the background. Reviewers that do not see the conversation then read the plan and report what is missing or unclear.</p>
+    <div class="actions"><Button color="outlined" size="md" href={local('/install')}>Install</Button><a href={local('/getting-started')}>Get started</a></div>
   </div>
   <figure class="handoff">
     <ol>
@@ -39,7 +39,6 @@ const applications = [
     </ol>
   </figure>
 </section>
-<Explainer />
 <section class="wrap example">
   <div class="explanation">
     <h2>An example</h2>
@@ -57,17 +56,17 @@ const applications = [
   <div class="explanation">
     <h2>Where to start</h2>
     <p>Bring a class project, a design brief, a delivery plan, or a software design. Write down the goal, constraints, and decisions a reviewer needs to understand.</p>
-    <a href="/guide">Read the guide</a>
-    <a href="/guides">Browse how-to guides</a>
+    <a href={local('/guide')}>Read the guide</a>
+    <a href={local('/guides')}>Browse how-to guides</a>
   </div>
   <nav aria-label="Choose a starting point">
-    {startingPoints.map(item => <a href={item.href}><div><h3>{item.title}</h3><p>{item.text}</p></div><Symbol name="arrow_forward" /></a>)}
+    {startingPoints.map(item => <a href={local(item.href)}><div><h3>{item.title}</h3><p>{item.text}</p></div><Symbol name="arrow_forward" /></a>)}
   </nav>
 </section>
 <section class="wrap install">
   <div class="explanation">
     <h2>Install</h2>
-    <p>EGM runs as a plugin in these applications. You do not need to write software.</p>
+    <p>DSpec runs as a plugin in these applications. You do not need to write software.</p>
   </div>
   <fieldset>
     <legend>Choose your application</legend>
@@ -82,7 +81,7 @@ const applications = [
       </div>
     </>)}
   </fieldset>
-  <p class="limits">Review support differs between applications. <a href="/install">Read the install guide</a> or <a href={repo}>view the source</a>.</p>
+  <p class="limits">Review support differs between applications. <a href={local('/install')}>Read the install guide</a> or <a href={repo}>view the source</a>.</p>
 </section>
 <p class="wrap origin">The method comes from Dave Rensin’s article, <a href={article}>Elephants, Goldfish, and the New Golden Age of Software Engineering</a>.</p>
 <script>
@@ -137,11 +136,11 @@ const applications = [
   .example { padding-block:56px 64px; }
   .sheet { margin:40px 0 0; border:1px solid var(--md-sys-color-outline-variant); border-radius:12px; padding:32px; }
   .sheet>p { margin-top:16px; max-width:70ch; font-size:1.125rem; line-height:1.9; }
-  .gap { text-decoration:underline 2px var(--egm-color-goldfish); text-underline-offset:.3em; color:var(--md-sys-color-on-surface); }
-  .sheet sup { margin-inline-start:2px; font-size:.6875rem; font-weight:500; line-height:1; color:var(--egm-color-goldfish); }
+  .gap { text-decoration:underline 2px var(--dspec-color-goldfish); text-underline-offset:.3em; color:var(--md-sys-color-on-surface); }
+  .sheet sup { margin-inline-start:2px; font-size:.6875rem; font-weight:500; line-height:1; color:var(--dspec-color-goldfish); }
   .findings { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:24px 40px; margin:28px 0 0; padding:24px 0 0; border-top:1px solid var(--md-sys-color-outline-variant); counter-reset:finding; }
   .findings li { counter-increment:finding; }
-  .findings li::before { content:counter(finding); display:block; margin-bottom:6px; font-size:.8125rem; font-weight:500; line-height:1.5; color:var(--egm-color-goldfish); }
+  .findings li::before { content:counter(finding); display:block; margin-bottom:6px; font-size:.8125rem; font-weight:500; line-height:1.5; color:var(--dspec-color-goldfish); }
   .findings h4 { margin:0; font-size:1rem; font-weight:500; line-height:1.5; }
   .findings p { margin-top:4px; font-size:.9375rem; line-height:1.6; }
 

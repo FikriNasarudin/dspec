@@ -17,12 +17,12 @@ test('home and documentation layouts use shared consent handling', () => {
   }
 });
 
-function page({ hostname = 'egm.dev', measurementId = 'G-TEST' } = {}) {
+function page({ hostname = 'fikrinasarudin.github.io', measurementId = 'G-TEST' } = {}) {
   const elements = [];
   const window = {
     location: {
       hostname,
-      href: `https://${hostname}/guide?private=secret&utm_source=test#private`,
+      href: `https://${hostname}/dspec/guide?private=secret&utm_source=test#private`,
     },
   };
   const document = {
@@ -38,7 +38,7 @@ function page({ hostname = 'egm.dev', measurementId = 'G-TEST' } = {}) {
     },
   };
   vm.runInNewContext(source, {
-    window, document, URL, gaMeasurementId: measurementId, pageTitle: 'EGM',
+    window, document, URL, gaMeasurementId: measurementId, pageTitle: 'DSpec',
   });
   const gaScripts = () => elements.filter((element) => element.src?.includes('googletagmanager.com'));
   const commands = () => Array.from(window.dataLayer ?? [], (args) => Array.from(args));
@@ -90,7 +90,7 @@ test('pending and rejected consent never load GA; a later affirmative choice sta
   assert.ok(commands.findIndex(([command, type, value]) => command === 'consent' && type === 'update' && value.analytics_storage === 'granted')
     < commands.findIndex(([command]) => command === 'config'));
   const config = commands.find(([command]) => command === 'config')[2];
-  assert.equal(config.page_location, 'https://egm.dev/guide?utm_source=test');
+  assert.equal(config.page_location, 'https://fikrinasarudin.github.io/dspec/guide?utm_source=test');
   assert.equal(config.page_referrer, 'https://example.com/start');
   assert.equal(config.allow_google_signals, false);
   assert.equal(config.allow_ad_personalization_signals, false);

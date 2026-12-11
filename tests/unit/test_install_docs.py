@@ -26,7 +26,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 GUIDE = ROOT / "docs" / "harnesses.md"
 GUIDE_URL = (
-    "https://github.com/google/elephant-goldfish-model/blob/main/"
+    "https://github.com/FikriNasarudin/dspec/blob/main/"
     "docs/harnesses.md#install"
 )
 SH_BLOCK = re.compile(r"^```(?:sh|bash|shell)\n(.*?)^```$", re.DOTALL | re.MULTILINE)

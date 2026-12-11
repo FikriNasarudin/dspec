@@ -1,11 +1,11 @@
 {
-  "name": "egm",
+  "name": "dspec",
   "interface": {
-    "displayName": "Elephant-Goldfish Model"
+    "displayName": "DSpec"
   },
   "plugins": [
     {
-      "name": "egm",
+      "name": "dspec",
       "source": "./",
       "policy": {
         "installation": "AVAILABLE",

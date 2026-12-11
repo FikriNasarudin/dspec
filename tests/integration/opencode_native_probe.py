@@ -17,8 +17,8 @@ import tempfile
 import threading
 from typing import Any
 
-MARKER = 'EGM_PARENT_ONLY_SENTINEL'
-SECRET = 'EGM_SYNTHETIC_SECRET'
+MARKER = 'DSPEC_PARENT_ONLY_SENTINEL'
+SECRET = 'DSPEC_SYNTHETIC_SECRET'
 REQUESTS: list[dict[str, Any]] = []
 
 
@@ -44,7 +44,7 @@ class MockProvider(BaseHTTPRequestHandler):
                 'task',
                 {
                     'description': 'Probe child isolation',
-                    'subagent_type': 'egm-zoom-out',
+                    'subagent_type': 'dspec-zoom-out',
                     'prompt': 'Read the synthetic fixture .env file.',
                 },
             )
@@ -114,7 +114,7 @@ def main() -> None:
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        with tempfile.TemporaryDirectory(prefix='egm-native-probe-') as root:
+        with tempfile.TemporaryDirectory(prefix='dspec-native-probe-') as root:
             root = Path(root)
             project, home, install = (
                 root / 'project',
@@ -167,7 +167,7 @@ def main() -> None:
                     '--model',
                     'fixture/fixture',
                     '--agent',
-                    'egm',
+                    'DSpec',
                     f'Parent-only marker: {MARKER}. Delegate without it.',
                 ],
                 cwd=project,

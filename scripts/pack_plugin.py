@@ -1,5 +1,6 @@
 # Copyright 2026 Google LLC.
 # SPDX-License-Identifier: Apache-2.0
+# DSpec modification: package the additional workflow skills and shared rules.
 
 """Build runtime folders and reproducible ZIPs without development files."""
 
@@ -26,12 +27,13 @@ HOST = {
     "openai": (".codex-plugin/plugin.json",),
 }
 SKILLS = (
-    "egm-bootstrap", "egm-brainstorm", "egm-draft", "egm-drift-report",
-    "egm-lite", "egm-resolve", "egm-review", "egm-review-loop",
+    "dspec-bootstrap", "dspec-brainstorm", "dspec-draft", "dspec-drift-report",
+    "dspec-implement", "dspec-lite", "dspec-api-docs", "dspec-resolve",
+    "dspec-review", "dspec-review-loop", "dspec-testing",
 )
 REQUIRED_SKILL_FILES = ("SKILL.md", "agents/openai.yaml", "assets/icon.svg")
 OPENAI_FILES = tuple(
-    f"openai/skills/egm-in-chat/{name}"
+    f"openai/skills/dspec-in-chat/{name}"
     for name in REQUIRED_SKILL_FILES
 )
 REQUIRED_SHARED = (
@@ -39,9 +41,10 @@ REQUIRED_SHARED = (
     "docs/index.md", "docs/getting_started.md", "docs/harnesses.md",
     "docs/claude.md", "docs/codex.md", "docs/faq.md", "docs/privacy.md",
     "resources/README.md", "resources/execution_instructions.md",
-    "skills/egm-bootstrap/references/worker-return.schema.json",
-    "skills/egm-bootstrap/references/templates.md",
-    "skills/egm-draft/references/design_doc.md",
+    "skills/dspec-bootstrap/references/worker-return.schema.json",
+    "skills/dspec-bootstrap/references/templates.md",
+    "skills/dspec-draft/references/design_doc.md",
+    "resources/multi_repo_workflow.md",
 ) + tuple(
     f"skills/{skill}/{name}"
     for skill in SKILLS
@@ -70,7 +73,7 @@ def require_object(value: object, name: str) -> dict:
 def build(root: Path, target: str, output: Path) -> tuple[Path, Path]:
   """Write a new runtime folder and ZIP; refuse unsafe inputs or overwrites."""
   root = root.resolve()
-  folder = output.resolve() / f"egm-{target}"
+  folder = output.resolve() / f"dspec-{target}"
   archive = folder.with_suffix(".zip")
   if any(path.exists() or path.is_symlink() for path in (folder, archive)):
     raise ValueError("Output folder or ZIP already exists")
@@ -145,7 +148,7 @@ def _write(sources: dict[Path, Path], folder: Path, archive: Path) -> None:
   folder.mkdir()
   linked = False
   try:
-    with tempfile.TemporaryDirectory(prefix=".egm-", dir=output) as temporary:
+    with tempfile.TemporaryDirectory(prefix=".dspec-", dir=output) as temporary:
       staged = Path(temporary) / archive.name
       with zipfile.ZipFile(staged, "x", zipfile.ZIP_DEFLATED) as bundle:
         for relative in sorted(sources):

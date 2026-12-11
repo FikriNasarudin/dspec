@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 @pytest.mark.parametrize(
     ("workspace_path", "project_name"),
     [
-        (PurePosixPath("/work/egm probe.v1"), "-work-egm-probe-v1"),
-        (PureWindowsPath(r"C:\work\egm probe.v1"), "C--work-egm-probe-v1"),
+        (PurePosixPath("/work/DSpec probe.v1"), "-work-dspec-probe-v1"),
+        (PureWindowsPath(r"C:\work\DSpec probe.v1"), "C--work-dspec-probe-v1"),
     ],
 )
 def test_trace_directory(

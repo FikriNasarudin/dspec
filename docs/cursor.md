@@ -7,7 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 
 This adapter targets Cursor local Agent. Installation, workflow, and isolation
 remain unverified. Do not add Cursor to the supported-host table yet.
-See the [design](designs/additional-harnesses.md) and [issue #145](https://github.com/google/elephant-goldfish-model/issues/145).
+See the [design](designs/additional-harnesses.md) and [issue #145](https://github.com/FikriNasarudin/dspec/issues/145).
 
 ## Interface and version
 
@@ -36,30 +36,30 @@ record its actual identifier from the task records.
 Sources: [plugin reference](https://cursor.com/docs/reference/plugins),
 [subagent configuration and context](https://cursor.com/docs/subagents), and
 [local plugin installation](https://cursor.com/docs/plugins#test-plugins-locally).
-These sources describe host capabilities, not EGM verification results.
+These sources describe host capabilities, not DSpec verification results.
 
 ## Install a candidate
 
-Use a clean Cursor profile with no other EGM installation.
+Use a clean Cursor profile with no other DSpec installation.
 Local imports must be permitted by the host policy.
 Do not disable an organization policy or overwrite an existing package.
 
-1. Check out the candidate commit in a clean EGM checkout.
+1. Check out the candidate commit in a clea DSpec checkout.
 2. Run these commands from that checkout:
 
    ```sh
    git diff --exit-code HEAD
-   egm_candidate="$HOME/.cursor/plugins/local/egm"
-   mkdir -p "$(dirname "$egm_candidate")"
-   mkdir "$egm_candidate" && {
-     cp -R .cursor-plugin skills agents resources docs LICENSE "$egm_candidate/" &&
-     git rev-parse HEAD > "$egm_candidate/.egm-source-sha"
+   dspec_candidate="$HOME/.cursor/plugins/local/DSpec"
+   mkdir -p "$(dirname "$dspec_candidate")"
+   mkdir "$dspec_candidate" && {
+     cp -R .cursor-plugin skills agents resources docs LICENSE "$dspec_candidate/" &&
+     git rev-parse HEAD > "$dspec_candidate/.dspec-source-sha"
    }
    ```
 
 3. Stop if a command fails. Inspect any partial copy before retrying.
 4. Reload Cursor and inspect the plugin in Customize.
-5. Confirm eight skills, eight EGM reviewers, and the EGM runtime rule.
+5. Confirm eight skills, eight DSpec reviewers, and the DSpec runtime rule.
 6. Record the absolute package path and installed file checksums.
 
 The copy retains all shared runtime directories and their relative layout.
@@ -77,15 +77,15 @@ explicit authorization for live tests. Do not use force or automatic MCP approva
 Before the first skill, provide the installed root to the local Agent:
 
 ```text
-EGM_ROOT: /absolute/path/to/cursor-package
+DSPEC_ROOT: /absolute/path/to/cursor-package
 Read /absolute/path/to/cursor-package/docs/cursor.md.
-Run /egm-brainstorm for the requested feature.
+Run /dspec-brainstorm for the requested feature.
 ```
 
-Select the installed EGM skill from Cursor's slash menu.
+Select the installed DSpec skill from Cursor's slash menu.
 If a skill is not exposed, read its absolute `skills/<directory>/SKILL.md`
 and follow it in the parent context. Do not invent a slash-command namespace.
-Use the same process for `egm-draft`, `egm-review`, and workflow subskills.
+Use the same process for `dspec-draft`, `dspec-review`, and workflow subskills.
 The adapter rule must be active before execution.
 
 Resolve `agents/`, `resources/`, and `docs/` against the selected package root.
@@ -110,7 +110,7 @@ If dispatch, required reads, or completion fails, report an incomplete stage and
 Do not replace native reviewers with an in-thread simulation.
 
 The parent writes artifacts to the user's working directory.
-Honor `EGM artifact directory: <path>` in the user's prompt or instruction file.
+Honor `DSpec artifact directory: <path>` in the user's prompt or instruction file.
 Resolve a relative override against the working directory and create it if needed.
 Never write reports into the installed plugin. Preserve canonical approval pauses.
 
@@ -123,7 +123,7 @@ and Unicode in its path. The optional native check skips without a local bundle.
 Run the native loader probe against the inspected arm64 CLI bundle on macOS or Linux:
 
 ```sh
-EGM_CURSOR_BUNDLE="$HOME/.local/share/cursor-agent/versions/2026.10.01-e373342/index.js" \
+DSPEC_CURSOR_BUNDLE="$HOME/.local/share/cursor-agent/versions/2026.10.01-e373342/index.js" \
   pytest tests/unit/test_cursor.py
 ```
 
@@ -144,7 +144,7 @@ The probe discovers seven skills, seven read-only reviewer registrations, and
 one active rule in the relocated package. Initially, `readonly: true` alone
 registered default permissions. The added `permissionMode` field corrects that result.
 These are native parsing results, not interactive installation or runtime evidence.
-This historical note does not identify the tested EGM commit or installed package
+This historical note does not identify the tested DSpec commit or installed package
 checksum. Repeat discovery against the pinned candidate before relying on it for
 that candidate.
 
@@ -210,6 +210,6 @@ Propose any Grok Bot implementation separately after these checks.
 
 ## Remove the candidate
 
-Disable the local EGM plugin in Cursor.
+Disable the local DSpec plugin in Cursor.
 Remove only the candidate folder that you created, then reload Cursor.
 Retain workspace artifacts and verification evidence.
